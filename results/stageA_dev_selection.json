@@ -1,0 +1,37 @@
+{
+ "best_by_primary": "vector[minilm.1110a243.hc-v1-t192-o32]",
+ "near_equivalent": [
+  "vector[bge-small.5c38ec7c.hc-v1-t192-o32]",
+  "vector[e5-base.f52bf8ec.hc-v1-t192-o32]",
+  "vector[minilm.1110a243.hc-v1-t192-o32]"
+ ],
+ "chosen": "vector[minilm.1110a243.hc-v1-t192-o32]",
+ "chosen_profile": "minilm.1110a243.hc-v1-t192-o32",
+ "comparisons": [
+  {
+   "vs": "vector[bge-small.5c38ec7c.hc-v1-t192-o32]",
+   "diff_vs_best": {
+    "mean_diff": 0.009452970832429528,
+    "ci95": [
+     -0.025875157573632058,
+     0.04502185701410747
+    ],
+    "significant": false
+   },
+   "recall5_within_0.05": true
+  },
+  {
+   "vs": "vector[e5-base.f52bf8ec.hc-v1-t192-o32]",
+   "diff_vs_best": {
+    "mean_diff": 0.01687899557569535,
+    "ci95": [
+     -0.02525639607985103,
+     0.05940948092207975
+    ],
+    "significant": false
+   },
+   "recall5_within_0.05": true
+  }
+ ],
+ "rule": "Pre-declared rule: highest dev nDCG@10 among vector systems; any system whose paired bootstrap\n    difference to the best is not significant AND whose Recall@5 is within 0.05 is 'near-equivalent';\n    among near-equivalent systems prefer lower p95 end-to-end latency, then smaller weights."
+}

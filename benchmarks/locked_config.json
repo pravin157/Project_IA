@@ -1,0 +1,69 @@
+{
+ "locked_at": "2026-12-16T07:24:26.851560+00:00",
+ "selected_system": {
+  "name": "vector[minilm.1110a243.hc-v1-t192-o32]-ann-ef40",
+  "mode": "vector",
+  "profile_id": "minilm.1110a243.hc-v1-t192-o32",
+  "chunking_config_id": "hc-v1-t192-o32",
+  "ann": true,
+  "ef_search": 40
+ },
+ "comparators": [
+  {
+   "name": "lexical-fts[hc-v1-t192-o32]",
+   "mode": "lexical",
+   "chunking_config_id": "hc-v1-t192-o32"
+  },
+  {
+   "name": "hybrid-rrf60[minilm.1110a243.hc-v1-t192-o32]",
+   "mode": "hybrid",
+   "profile_id": "minilm.1110a243.hc-v1-t192-o32",
+   "chunking_config_id": "hc-v1-t192-o32",
+   "rrf_k": 60
+  },
+  {
+   "name": "vector[minilm.1110a243.hc-v1-t192-o32]",
+   "mode": "vector",
+   "profile_id": "minilm.1110a243.hc-v1-t192-o32",
+   "chunking_config_id": "hc-v1-t192-o32"
+  },
+  {
+   "name": "vector[bge-small.5c38ec7c.hc-v1-t192-o32]",
+   "mode": "vector",
+   "profile_id": "bge-small.5c38ec7c.hc-v1-t192-o32",
+   "chunking_config_id": "hc-v1-t192-o32"
+  },
+  {
+   "name": "vector[bge-small.5c38ec7c.hc-v1-t224-o40]",
+   "mode": "vector",
+   "profile_id": "bge-small.5c38ec7c.hc-v1-t224-o40",
+   "chunking_config_id": "hc-v1-t224-o40"
+  },
+  {
+   "name": "vector[e5-base.f52bf8ec.hc-v1-t192-o32]",
+   "mode": "vector",
+   "profile_id": "e5-base.f52bf8ec.hc-v1-t192-o32",
+   "chunking_config_id": "hc-v1-t192-o32"
+  }
+ ],
+ "decided_from": {
+  "stageA_dev_selection": "vector[minilm.1110a243.hc-v1-t192-o32]",
+  "stageB_dev_selection": "vector[minilm.1110a243.hc-v1-t192-o32]",
+  "stageC_hnsw_ef40": {
+   "profile_id": "minilm.1110a243.hc-v1-t192-o32",
+   "kind": "hnsw",
+   "setting": 40,
+   "k": 10,
+   "n": 90,
+   "ann_recall@10": 0.9866666666666666,
+   "min_recall": 0.7,
+   "db_ms_ann_p50": 0.8871000027284026,
+   "db_ms_ann_p95": 1.3310399939655324,
+   "db_ms_exact_p50": 2.6457500061951578,
+   "db_ms_exact_p95": 4.288755006564315
+  },
+  "use_ann": true,
+  "ann_rule": "HNSW only if ANN recall@10 >= 0.98 vs exact AND lower DB p50 latency on dev"
+ },
+ "note": "Derived mechanically from dev results; the test split had not been evaluated when this was written."
+}

@@ -1,0 +1,176 @@
+{"q": "How do I convert a lead into a client?", "type": "howto", "rel": {"1060000097102": 2, "1060000100933": 1}, "ev": ["Confirm the Conversion"]}
+{"q": "turn a bunch of leads into clients at the same time", "type": "paraphrase", "rel": {"1060000100933": 2, "1060000097102": 1}, "ev": ["Confirm Bulk Conversion"]}
+{"q": "bulk upload leads from an excel sheet", "type": "exact", "rel": {"1060000096759": 2, "1060000155983": 2}, "ev": ["Getting Started with Uploads", "How to Upload Leads and Projects Using Excel"]}
+{"q": "add a new lead manually", "type": "exact", "rel": {"1060000096755": 2, "1060000155983": 1}, "ev": ["Adding a Lead Manually"]}
+{"q": "keep my leads in sync with a google spreadsheet", "type": "paraphrase", "rel": {"1060000151245": 2, "1060000155983": 2}, "ev": ["Synchronize Leads and Projects"]}
+{"q": "remind me to follow up with a lead next week", "type": "natural", "rel": {"1060000152027": 2}, "ev": ["Set Reminder Fields"]}
+{"q": "can two sales people be assigned to the same lead", "type": "natural", "rel": {"1060000150013": 2, "1060000150036": 1}, "ev": ["Assigning Multiple Users While Creating a Lead"]}
+{"q": "delete a lead", "type": "exact", "rel": {"1060000154501": 2, "1060000153677": 1}, "ev": ["How to Delete a Lead"]}
+{"q": "where do I see how many leads we won or lost", "type": "natural", "rel": {"1060000098338": 2, "1060000137794": 1}, "ev": ["Won Leads Card"]}
+{"q": "snoozed leads", "type": "vague", "rel": {"1060000098338": 2, "1060000096765": 1}, "ev": ["Snoozed Leads Card"]}
+{"q": "customise the stages of my sales pipeline", "type": "paraphrase", "rel": {"1060000155641": 2}, "ev": ["Managing Leads Using Stages"]}
+{"q": "create tags for leads and projects", "type": "exact", "rel": {"1060000155640": 2, "1060000154488": 2}, "ev": ["How to Create a Tag"]}
+{"q": "turn off CRM features I don't use", "type": "paraphrase", "rel": {"1060000154481": 2, "1060000155639": 2}, "ev": ["Enabling Required Features"]}
+{"q": "leads report which sources bring the strongest leads", "type": "natural", "rel": {"1060000137794": 2}, "ev": ["which sources bring the strongest leads"]}
+{"q": "get leads from facebook lead ads into intoaec", "type": "natural", "rel": {"1060000155793": 2}, "ev": ["Where Your Meta Leads Go in IntoAEC"]}
+{"q": "automatically expire proposals after some days", "type": "paraphrase", "rel": {"1060000155637": 2, "1060000096851": 2}, "ev": ["Enabling Auto Expiry", "Setting Up Auto Expiry for Proposals"]}
+{"q": "add a client", "type": "exact", "rel": {"1060000097109": 2, "1060000097110": 1}, "ev": ["Navigate to Add Client"]}
+{"q": "import clients using the template file", "type": "paraphrase", "rel": {"1060000097110": 2}, "ev": ["Grab the Magic Template"]}
+{"q": "archive or mark a client as completed", "type": "exact", "rel": {"1060000097689": 2}, "ev": ["Mark as Completed"]}
+{"q": "what is under the Design & Estimates and Financial tabs of a client", "type": "exact", "rel": {"1060000151758": 2}, "ev": ["Design & Estimates"]}
+{"q": "workers clock in by scanning a QR code at the site", "type": "natural", "rel": {"1060000149964": 2, "1060000156295": 2}, "ev": ["Pin Project Sites and Print QR Codes", "Click the Project Location button"]}
+{"q": "build an estimate with zyra ai", "type": "exact", "rel": {"1060000153757": 2, "1060000098738": 1}, "ev": ["Building a whole estimate with Zyra"]}
+{"q": "start an estimate from one of my saved templates", "type": "paraphrase", "rel": {"1060000155745": 2}, "ev": ["Choose your template"]}
+{"q": "upload estimate pdf or excel file", "type": "exact", "rel": {"1060000155744": 2}, "ev": ["Upload your file"]}
+{"q": "client wants changes, how do I revise and resend the estimate", "type": "natural", "rel": {"1060000151756": 2}, "ev": ["How revisions are counted"]}
+{"q": "save estimate as draft and finish later", "type": "exact", "rel": {"1060000097764": 2}, "ev": ["Where your drafts live"]}
+{"q": "convert estimate to invoice", "type": "exact", "rel": {"1060000155746": 2}, "ev": ["Click Convert to Invoice"]}
+{"q": "turn my estimate into a project schedule with dates", "type": "paraphrase", "rel": {"1060000154814": 2}, "ev": ["Set your dates"]}
+{"q": "estimate to sales order conversion", "type": "exact", "rel": {"1060000155747": 2, "1060000155673": 2}, "ev": ["How to Convert an Estimate to Sales Order", "How to convert"]}
+{"q": "why can't I edit an estimate after the client accepted it", "type": "natural", "rel": {"1060000155751": 2, "1060000097732": 1}, "ev": ["The estimate is locked"]}
+{"q": "add a custom formula column to the estimate table", "type": "howto", "rel": {"1060000155749": 2, "1060000151933": 1}, "ev": ["Setting up a formula"]}
+{"q": "who approves estimates before they are sent", "type": "natural", "rel": {"1060000151749": 2}, "ev": ["What an approver can do"]}
+{"q": "pick items from cost catalog for an estimate line", "type": "paraphrase", "rel": {"1060000155748": 2, "1060000155450": 1}, "ev": ["What is in the Cost Catalog"]}
+{"q": "group materials in an estimate and convert group to procurement", "type": "exact", "rel": {"1060000155853": 2}, "ev": ["Creating a Custom Group"]}
+{"q": "see if the client opened my estimate", "type": "natural", "rel": {"1060000097765": 2}, "ev": ["What analytics shows you"]}
+{"q": "what is a change order", "type": "exact", "rel": {"1060000155482": 2, "1060000155751": 1, "1060000155638": 1}, "ev": ["What is a Change Order?"]}
+{"q": "change order should update linked estimate or stay independent", "type": "hardneg", "rel": {"1060000155638": 2, "1060000155751": 2, "1060000155681": 1}, "ev": ["Update Linked Estimate"]}
+{"q": "create and send a proposal to a lead", "type": "howto", "rel": {"1060000155647": 2, "1060000151796": 1}, "ev": ["Start with the Proposal Builder"]}
+{"q": "apply a discount on my proposal pricing", "type": "exact", "rel": {"1060000150976": 2}, "ev": ["Applying Discounts in a Proposal"]}
+{"q": "see older versions of a proposal", "type": "paraphrase", "rel": {"1060000155649": 2}, "ev": ["Viewing Revision History"]}
+{"q": "proposal accepted, now bill the client without retyping", "type": "natural", "rel": {"1060000155648": 2}, "ev": ["What Carries Across"]}
+{"q": "proposal needs approval from super admin", "type": "exact", "rel": {"1060000151740": 2}, "ev": ["Super Admin Approval"]}
+{"q": "let zyra generate a proposal template from my project description", "type": "paraphrase", "rel": {"1060000155651": 2, "1060000098736": 1}, "ev": ["Describe Your Project"]}
+{"q": "did my lead open the proposal and how long did they read it", "type": "natural", "rel": {"1060000096850": 2}, "ev": ["Did they open it?"]}
+{"q": "raise an indent for site materials", "type": "paraphrase", "rel": {"1060000152602": 2}, "ev": ["Creating a New Indent"]}
+{"q": "convert indent into PO or work order", "type": "exact", "rel": {"1060000155703": 2}, "ev": ["Converting an Indent"]}
+{"q": "create an RFQ from an existing estimate", "type": "exact", "rel": {"1060000155709": 2}, "ev": ["Selecting the Estimate"]}
+{"q": "compare prices quoted by different vendors", "type": "paraphrase", "rel": {"1060000155710": 2, "1060000137802": 1}, "ev": ["Reviewing and Comparing Updated Prices"]}
+{"q": "make a purchase order from scratch", "type": "paraphrase", "rel": {"1060000155713": 2}, "ev": ["Filling in PO Details"]}
+{"q": "when does a purchase order need approval", "type": "natural", "rel": {"1060000155712": 2}, "ev": ["When Approval Is Required"]}
+{"q": "assign a subcontractor with a work order", "type": "paraphrase", "rel": {"1060000152488": 2}, "ev": ["Assigning a Vendor or Contractor"]}
+{"q": "record progress on a work order", "type": "exact", "rel": {"1060000155722": 2}, "ev": ["Register Work Progress"]}
+{"q": "GRN goods received note", "type": "abbrev", "rel": {"1060000152618": 2}, "ev": ["How Materials End Up in GRN"]}
+{"q": "manufacturing order in factory management", "type": "exact", "rel": {"1060000155623": 2}, "ev": ["Creating a Manufacturing Order"]}
+{"q": "turn an RFQ into a purchase order", "type": "paraphrase", "rel": {"1060000155711": 2}, "ev": ["Converting the RFQ"]}
+{"q": "how to create an invoice from scratch", "type": "howto", "rel": {"1060000097789": 2}, "ev": ["Create Invoice (Start from Scratch)"]}
+{"q": "cancel an invoice that was sent by mistake", "type": "natural", "rel": {"1060000098112": 2}, "ev": ["Void"]}
+{"q": "client paid by cheque, record the payment", "type": "natural", "rel": {"1060000097812": 2, "1060000098037": 2}, "ev": ["Register Payment: Record Payments You've Received", "Add a Received Payment"]}
+{"q": "apply a credit note to an invoice", "type": "exact", "rel": {"1060000150128": 2}, "ev": ["Partially Applied: Some Credit Left"]}
+{"q": "automatic ACH debit from US bank accounts", "type": "exact", "rel": {"1060000155789": 2, "1060000098366": 1}, "ev": ["What Is ACH?"]}
+{"q": "let clients pay invoices online by card with a pay now button", "type": "natural", "rel": {"1060000155790": 2, "1060000098742": 1}, "ev": ["The Pay Now Button"]}
+{"q": "download the ledger statement", "type": "exact", "rel": {"1060000097790": 2, "1060000098039": 1}, "ev": ["Payment Statement: The Bigger Picture"]}
+{"q": "where are refunds listed", "type": "natural", "rel": {"1060000150137": 2, "1060000098096": 1}, "ev": ["Your Refunds List"]}
+{"q": "upload many expenses at once", "type": "exact", "rel": {"1060000098038": 2}, "ev": ["Upload Many Expenses at Once"]}
+{"q": "what does net balance mean in bills and expenses", "type": "exact", "rel": {"1060000098039": 2}, "ev": ["Net Balance"]}
+{"q": "progress claims and retention money", "type": "exact", "rel": {"1060000155848": 2}, "ev": ["Retention Dashboard"]}
+{"q": "create a new schedule for a project", "type": "howto", "rel": {"1060000155866": 2}, "ev": ["Fill in the Basic Info Tab"]}
+{"q": "add phases and sub schedules in gantt chart", "type": "paraphrase", "rel": {"1060000155865": 2}, "ev": ["Add a sub-schedule"]}
+{"q": "import an MS Project mpp file", "type": "abbrev", "rel": {"1060000155869": 2}, "ev": ["Supported file"]}
+{"q": "critical path and baseline in scheduling", "type": "exact", "rel": {"1060000155864": 2}, "ev": ["Critical Path"]}
+{"q": "add public holidays so the schedule skips them", "type": "natural", "rel": {"1060000155872": 2, "1060000155662": 2}, "ev": ["Adding Public Holidays and Custom Off Days", "How to Open Off-Days & Working Hours"]}
+{"q": "workload view colours meaning over capacity", "type": "exact", "rel": {"1060000155873": 2, "1060000155871": 1}, "ev": ["Workload Colors"]}
+{"q": "link an invoice to a schedule milestone", "type": "exact", "rel": {"1060000155876": 2}, "ev": ["Link an Invoice"]}
+{"q": "link estimate payment terms to the schedule", "type": "hardneg", "rel": {"1060000155859": 2, "1060000155878": 2}, "ev": ["Selecting and Saving Payment Terms", "Select and Save Payment Terms"]}
+{"q": "use AI to write a project schedule", "type": "paraphrase", "rel": {"1060000155870": 2, "1060000149252": 2}, "ev": ["Open the Schedule AI Agent"]}
+{"q": "plan materials for a schedule and raise an indent from it", "type": "howto", "rel": {"1060000155875": 2}, "ev": ["Material Planner"]}
+{"q": "create a task", "type": "exact", "rel": {"1060000128055": 2}, "ev": ["Opening the Task Form"]}
+{"q": "copy an existing task", "type": "paraphrase", "rel": {"1060000149251": 2}, "ev": ["How to Duplicate a Task"]}
+{"q": "add a column to the kanban board", "type": "exact", "rel": {"1060000128034": 2}, "ev": ["Add Column"]}
+{"q": "make a task straight from an email", "type": "paraphrase", "rel": {"1060000155785": 2, "1060000155781": 1}, "ev": ["AI-Generated Task Details"]}
+{"q": "create task from a chat message", "type": "hardneg", "rel": {"1060000155182": 2, "1060000155191": 2}, "ev": ["Create Tasks from Chat", "How to Create a Task from Chat"]}
+{"q": "how to fill a timesheet", "type": "howto", "rel": {"1060000149279": 2, "1060000154871": 2}, "ev": ["Kickstart Your Timesheet", "How to Create a Timesheet"]}
+{"q": "convert logged hours to an expense", "type": "paraphrase", "rel": {"1060000150595": 2}, "ev": ["Turn Time into Money"]}
+{"q": "set up a weekly recurring shift for workers", "type": "howto", "rel": {"1060000150598": 2}, "ev": ["Make It Recurring"]}
+{"q": "log overtime when marking attendance", "type": "exact", "rel": {"1060000150619": 2}, "ev": ["Logging Overtime (OT)"]}
+{"q": "how much wage does each worker get", "type": "natural", "rel": {"1060000150620": 2, "1060000152236": 1}, "ev": ["Total Wage"]}
+{"q": "face recognition for clock in on the worker app", "type": "exact", "rel": {"1060000156295": 2}, "ev": ["Face recognition"]}
+{"q": "add engineers and electricians to my workforce list", "type": "paraphrase", "rel": {"1060000151360": 2}, "ev": ["View & Track Your Workforce"]}
+{"q": "connect quickbooks", "type": "exact", "rel": {"1060000154715": 2}, "ev": ["Connecting Your QuickBooks Account"]}
+{"q": "xero initial sync", "type": "exact", "rel": {"1060000154545": 2}, "ev": ["Completing the Initial Sync (One-Time)"]}
+{"q": "chat with clients on whatsapp from intoaec", "type": "natural", "rel": {"1060000098743": 2, "1060000155182": 1}, "ev": ["Log In to Meta"]}
+{"q": "send SMS through twilio", "type": "exact", "rel": {"1060000126716": 2}, "ev": ["Enter your Twilio details"]}
+{"q": "what syncs with zoho books", "type": "exact", "rel": {"1060000155802": 2}, "ev": ["What gets synced"]}
+{"q": "where do I find bukku authorization key and subdomain", "type": "exact", "rel": {"1060000150665": 2}, "ev": ["Authorization Key and Subdomain"]}
+{"q": "link my gmail or outlook inbox", "type": "paraphrase", "rel": {"1060000155782": 2, "1060000155781": 1}, "ev": ["Connect Your Gmail Account"]}
+{"q": "can I connect both google workspace and microsoft 365", "type": "hardneg", "rel": {"1060000098741": 2, "1060000155792": 2}, "ev": ["Google Workspace or Microsoft 365 - Choose One"]}
+{"q": "forgot my password", "type": "exact", "rel": {"1060000096770": 2, "1060000096772": 1, "1060000096771": 1}, "ev": ["The link will expire in 5 Minutes"]}
+{"q": "the password reset link has expired", "type": "exact", "rel": {"1060000096771": 2}, "ev": ["Resend Recovery Link"]}
+{"q": "turn on 2FA", "type": "abbrev", "rel": {"1060000098746": 2}, "ev": ["Enabling 2FA"]}
+{"q": "add my signature for documents", "type": "paraphrase", "rel": {"1060000155630": 2}, "ev": ["Create Your Mark"]}
+{"q": "create a new intoaec account", "type": "paraphrase", "rel": {"1060000126937": 2}, "ev": ["Sign Up page will be displayed"]}
+{"q": "invite a team member to my organisation", "type": "paraphrase", "rel": {"1060000098137": 2}, "ev": ["Open User Hub"]}
+{"q": "resend an invitation that expired", "type": "exact", "rel": {"1060000098150": 2}, "ev": ["Resend an expired invite"]}
+{"q": "invite a vendor to the vendor portal", "type": "exact", "rel": {"1060000098165": 2}, "ev": ["Enter vendor details"]}
+{"q": "create a role and assign it to a user", "type": "exact", "rel": {"1060000155803": 2, "1060000156283": 1}, "ev": ["Create a role"]}
+{"q": "an employee left, hand over their leads to someone else", "type": "natural", "rel": {"1060000098163": 2, "1060000098150": 2}, "ev": ["Delete a user and hand over their work"]}
+{"q": "add GST tax rate", "type": "abbrev", "rel": {"1060000155659": 2}, "ev": ["Adding a Tax"]}
+{"q": "change the colour theme of the app", "type": "paraphrase", "rel": {"1060000155671": 2}, "ev": ["Updating Your Theme Color"]}
+{"q": "change currency and date format", "type": "natural", "rel": {"1060000155657": 2}, "ev": ["Updating Your Preferences"]}
+{"q": "set my available time slots for meetings", "type": "paraphrase", "rel": {"1060000098368": 2}, "ev": ["Adding a Time Slot"]}
+{"q": "set the scale on a 2D plan", "type": "exact", "rel": {"1060000152015": 2, "1060000152014": 1}, "ev": ["Setting the Scale"]}
+{"q": "how does roof pitch change the measured area", "type": "natural", "rel": {"1060000152018": 2}, "ev": ["How Pitch Changes the Area"]}
+{"q": "let ai detect areas on the drawing automatically", "type": "paraphrase", "rel": {"1060000152019": 2, "1060000153271": 2}, "ev": ["How to Run Ask Zyra"]}
+{"q": "3D model takeoff and approve the BOQ", "type": "exact", "rel": {"1060000156177": 2}, "ev": ["approve the BOQ"]}
+{"q": "create a folder and upload project documents", "type": "hardneg", "rel": {"1060000154483": 2, "1060000097011": 2}, "ev": ["Create a Folder"]}
+{"q": "maximum file size when uploading documents", "type": "natural", "rel": {"1060000154483": 2}, "ev": ["File Upload Limits"]}
+{"q": "add a trigger to an automation", "type": "exact", "rel": {"1060000150142": 2, "1060000098146": 1}, "ev": ["Add a Trigger"]}
+{"q": "pause an automation workflow", "type": "paraphrase", "rel": {"1060000150668": 2}, "ev": ["Activating or Deactivating a Workflow"]}
+{"q": "share a lead capture form on my website", "type": "natural", "rel": {"1060000155666": 2, "1060000154673": 1, "1060000155665": 1}, "ev": ["Publishing and Sharing"]}
+{"q": "send a form to the client over whatsapp", "type": "exact", "rel": {"1060000155684": 2}, "ev": ["Send via WhatsApp"]}
+{"q": "request equipment for my project site", "type": "paraphrase", "rel": {"1060000155726": 2}, "ev": ["Submitting Your Request"]}
+{"q": "asset manager approve or decline an asset request", "type": "exact", "rel": {"1060000155724": 2, "1060000155728": 1}, "ev": ["Approving or Declining a Request"]}
+{"q": "download QR code for an asset", "type": "exact", "rel": {"1060000150386": 2}, "ev": ["Downloading the QR Code"]}
+{"q": "embed the customer portal in a wordpress website", "type": "exact", "rel": {"1060000096774": 2, "1060000096775": 1}, "ev": ["WordPress"]}
+{"q": "save products from other websites with the clipper", "type": "paraphrase", "rel": {"1060000099855": 2, "1060000101119": 2}, "ev": ["Clip Products from Any Website"]}
+{"q": "what happens when a customer rejects a selection", "type": "natural", "rel": {"1060000137785": 2}, "ev": ["Gets Rejected"]}
+{"q": "send a questionnaire to a lead", "type": "exact", "rel": {"1060000096817": 2, "1060000096825": 1}, "ev": ["How do I send a Questionnaire?"]}
+{"q": "recover a deleted questionnaire", "type": "paraphrase", "rel": {"1060000096826": 2}, "ev": ["How to Restore a Questionnaire"]}
+{"q": "record weather in the daily site report", "type": "exact", "rel": {"1060000154677": 2, "1060000154674": 2, "1060000154678": 1}, "ev": ["Record Weather Conditions"]}
+{"q": "export who did what in the activity log", "type": "paraphrase", "rel": {"1060000098592": 2}, "ev": ["Exporting Only What Matters"]}
+{"q": "customise the pdf layout with my logo", "type": "paraphrase", "rel": {"1060000156282": 2}, "ev": ["Using Your Organization's Branding"]}
+{"q": "excel export template with a chart", "type": "exact", "rel": {"1060000156176": 2}, "ev": ["Add and configure a chart"]}
+{"q": "keyboard shortcuts for open search", "type": "exact", "rel": {"1060000155854": 2}, "ev": ["Keyboard Navigation"]}
+{"q": "location pool and location stages", "type": "exact", "rel": {"1060000155857": 2}, "ev": ["Creating Location Stages"]}
+{"q": "escalation alerts when an indent is delayed", "type": "natural", "rel": {"1060000154547": 2}, "ev": ["Escalation System"]}
+{"q": "lead time for materials in cost catalog", "type": "exact", "rel": {"1060000155852": 2}, "ev": ["Adding Lead Time in Cost Catalog"]}
+{"q": "what is budget contingency", "type": "exact", "rel": {"1060000152347": 2, "1060000152345": 1}, "ev": ["Contingency is a reserved portion"]}
+{"q": "what can a budget approver do", "type": "exact", "rel": {"1060000152348": 2}, "ev": ["What Approvers Can Do"]}
+{"q": "schedule an online meeting with a lead", "type": "howto", "rel": {"1060000096867": 2, "1060000151805": 1}, "ev": ["Creating a Meeting"]}
+{"q": "attach a call recording to a call log", "type": "paraphrase", "rel": {"1060000097015": 2}, "ev": ["If you upload audio"]}
+{"q": "receive products into the warehouse from a PO", "type": "exact", "rel": {"1060000156305": 2, "1060000148548": 1}, "ev": ["Receive products from a Purchase Order"]}
+{"q": "add inventory items from a purchase order", "type": "hardneg", "rel": {"1060000148548": 2, "1060000156305": 1}, "ev": ["Add from PO"]}
+{"q": "submit a sales order for approval", "type": "exact", "rel": {"1060000155676": 2}, "ev": ["Create and Submit a Sales Order for Approval"]}
+{"q": "upgrade my subscription plan", "type": "exact", "rel": {"1060000098593": 2, "1060000098749": 1}, "ev": ["Upgrade"]}
+{"q": "vendor add a service to the catalog", "type": "exact", "rel": {"1060000098767": 2}, "ev": ["Launch a New Service"]}
+{"q": "write notes on a lead", "type": "paraphrase", "rel": {"1060000097014": 2, "1060000151944": 1}, "ev": ["Creating a Note"]}
+{"q": "schedule the email report to be sent automatically", "type": "paraphrase", "rel": {"1060000137804": 2}, "ev": ["Automating Your Reports"]}
+{"q": "total time logged on project dashboard", "type": "exact", "rel": {"1060000148815": 2}, "ev": ["Total Time Logged"]}
+{"q": "ready for invoice card on revenue dashboard", "type": "exact", "rel": {"1060000149247": 2}, "ev": ["Ready for Invoice"]}
+{"q": "how do i convrt a lead to client", "type": "typo", "rel": {"1060000097102": 2, "1060000100933": 1}, "ev": ["Confirm the Conversion"]}
+{"q": "purchse order aproval", "type": "typo", "rel": {"1060000155712": 2, "1060000155723": 1}, "ev": ["When Approval Is Required"]}
+{"q": "reset pasword", "type": "typo", "rel": {"1060000096770": 2, "1060000096771": 1, "1060000096772": 1}, "ev": ["The link will expire in 5 Minutes"]}
+{"q": "timesheet", "type": "vague", "rel": {"1060000149279": 2, "1060000154871": 2, "1060000149280": 1}, "ev": ["Kickstart Your Timesheet", "How to Create a Timesheet"]}
+{"q": "money stuff for my project", "type": "vague", "rel": {"1060000097959": 1, "1060000098039": 1, "1060000097790": 1}, "ev": ["Start in Money Matters"]}
+{"q": "BOQ library filter items", "type": "abbrev", "rel": {"1060000097728": 2, "1060000097730": 1}, "ev": ["Where to Access the BoQ Library"]}
+{"q": "WO approval", "type": "abbrev", "rel": {"1060000155723": 2}, "ev": ["Approver Flow"]}
+{"q": "How do I reset my car's tire pressure sensor?", "type": "oos", "rel": {}, "ev": []}
+{"q": "What is the weather forecast for Mumbai tomorrow?", "type": "oos", "rel": {}, "ev": []}
+{"q": "How do I export my contacts to Salesforce?", "type": "oos", "rel": {}, "ev": []}
+{"q": "Configure single sign-on with Okta using SAML", "type": "oos", "rel": {}, "ev": []}
+{"q": "Send project notifications to a Slack channel", "type": "oos", "rel": {}, "ev": []}
+{"q": "Import my projects from Procore", "type": "oos", "rel": {}, "ev": []}
+{"q": "Run clash detection on a Revit BIM model", "type": "oos", "rel": {}, "ev": []}
+{"q": "Can clients pay invoices with Bitcoin?", "type": "oos", "rel": {}, "ev": []}
+{"q": "How do I set up a VPN on my laptop?", "type": "oos", "rel": {}, "ev": []}
+{"q": "Switch the interface language to Japanese", "type": "oos", "rel": {}, "ev": []}
+{"q": "Enable dark mode in the mobile app", "type": "oos", "rel": {}, "ev": []}
+{"q": "What are the rate limits of the public REST API?", "type": "oos", "rel": {}, "ev": []}
+{"q": "Best recipe for sourdough bread", "type": "oos", "rel": {}, "ev": []}
+{"q": "What is IntoAEC's share price today?", "type": "oos", "rel": {}, "ev": []}
+{"q": "Install the desktop app on Linux", "type": "oos", "rel": {}, "ev": []}
+{"q": "How many vacation days do employees get in Germany?", "type": "oos", "rel": {}, "ev": []}
+{"q": "Write a Python function that sorts a list", "type": "oos", "rel": {}, "ev": []}
+{"q": "Where is your office in London and when is it open?", "type": "oos", "rel": {}, "ev": []}
+{"q": "Train a machine learning model on my estimates", "type": "oos", "rel": {}, "ev": []}
+{"q": "Connect a smart thermostat to the project site", "type": "oos", "rel": {}, "ev": []}

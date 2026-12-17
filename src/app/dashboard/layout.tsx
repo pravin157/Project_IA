@@ -13,14 +13,18 @@ import {
   LogOut,
   LayoutGrid,
   Menu,
-  X
+  X,
+  BookOpen
 } from 'lucide-react';
 import { performCompleteLogout } from '@/services/authService';
+import { fetchHelpArticlePermissions } from '@/api/help-articles/helpArticlesApi';
 
 // Define the menu structure
 type SubMenuItem = {
   title: string;
   path: string;
+  /** Only shown to approved help-article editors (also enforced server-side). */
+  requiresHelpArticleEditor?: boolean;
 };
 
 type MenuItem = {
@@ -76,8 +80,35 @@ const menuItems: MenuItem[] = [
         path: '/dashboard/founder/payment-history',
       }
     ]
+  },
+  {
+    title: 'Knowledge Base',
+    icon: BookOpen,
+    submenu: [
+      {
+        title: 'Help Articles',
+        path: '/dashboard/help-articles',
+      },
+      {
+        title: 'Manage Articles',
+        path: '/dashboard/help-articles/manage',
+        requiresHelpArticleEditor: true,
+      }
+    ]
   }
 ];
+
+/** Longest submenu path matching the current route, so nested pages highlight one entry. */
+function findActiveSubPath(pathname: string): string | null {
+  let best: string | null = null;
+  for (const item of menuItems) {
+    for (const sub of item.submenu ?? []) {
+      const matches = pathname === sub.path || pathname.startsWith(`${sub.path}/`);
+      if (matches && (!best || sub.path.length > best.length)) best = sub.path;
+    }
+  }
+  return best;
+}
 
 export default function DashboardLayout({
   children,
@@ -96,6 +127,20 @@ export default function DashboardLayout({
   // State for mobile sidebar visibility
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Whether the "Manage Articles" entry is shown (server re-checks on every request)
+  const [canEditHelpArticles, setCanEditHelpArticles] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    fetchHelpArticlePermissions().then(({ canEdit }) => {
+      if (!cancelled) setCanEditHelpArticles(canEdit);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const activeSubPath = findActiveSubPath(pathname);
+
   // Auto-expand menus based on current pathname
   useEffect(() => {
     if (pathname.includes('/dashboard/customer-success')) {
@@ -106,6 +151,9 @@ export default function DashboardLayout({
     }
     if (pathname.includes('/dashboard/founder')) {
       setExpandedMenus((prev) => ({ ...prev, Founder: true }));
+    }
+    if (pathname.startsWith('/dashboard/help-articles')) {
+      setExpandedMenus((prev) => ({ ...prev, 'Knowledge Base': true }));
     }
   }, [pathname]);
 
@@ -166,11 +214,15 @@ export default function DashboardLayout({
             {menuItems.map((item) => {
               const isExpanded = expandedMenus[item.title];
               const hasSubmenu = item.submenu !== undefined;
+              const visibleSubmenu = item.submenu?.filter(
+                (sub) => !sub.requiresHelpArticleEditor || canEditHelpArticles
+              );
 
               return (
                 <li key={item.title} className="flex flex-col">
                   <button
                     onClick={() => toggleMenu(item.title)}
+                    aria-expanded={!!isExpanded}
                     className={`
                       w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200
                       ${isExpanded ? 'bg-[#1976D2]/10 text-[#1976D2]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}
@@ -195,14 +247,15 @@ export default function DashboardLayout({
                     `}
                   >
                     <ul className="pl-9 pr-2 py-1 space-y-1 relative before:absolute before:inset-y-0 before:left-5 before:w-px before:bg-slate-200">
-                      {item.submenu && item.submenu.length > 0 ? (
-                        item.submenu.map((sub) => {
-                          const isActive = pathname === sub.path;
+                      {visibleSubmenu && visibleSubmenu.length > 0 ? (
+                        visibleSubmenu.map((sub) => {
+                          const isActive = sub.path === activeSubPath;
                           return (
                             <li key={sub.path} className="relative">
                               <Link
                                 href={sub.path}
                                 onClick={() => setIsMobileMenuOpen(false)}
+                                aria-current={isActive ? 'page' : undefined}
                                 className={`
                                   block px-3 py-2 rounded-lg text-xs font-semibold transition-all relative z-10
                                   ${isActive

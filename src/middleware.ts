@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { jwtVerify } from 'jose';
+import { DEMO_LOGIN_PATH, isDemoAuthEnabled } from '@/backend/auth/demo-auth';
 
 /**
  * Proxy — protects:
@@ -35,6 +36,17 @@ export default async function middleware(request: NextRequest) {
     }
   };
 
+  // ── Local demo: skip the login page entirely (never in production) ──
+  const demoAuth = isDemoAuthEnabled();
+  const demoLoginUrl = (next: string) => {
+    const url = new URL(DEMO_LOGIN_PATH, request.url);
+    url.searchParams.set('next', next);
+    return url;
+  };
+  if (pathname === '/login' && demoAuth) {
+    return NextResponse.redirect(demoLoginUrl('/dashboard'));
+  }
+
   // ── Determine if this path needs protection ─────────────
   const isProtectedPage = pathname.startsWith('/dashboard');
   const isProtectedApi = pathname.startsWith('/api/admin');
@@ -51,7 +63,8 @@ export default async function middleware(request: NextRequest) {
         { status: 401 }
       );
     }
-    // Page route → redirect to login
+    // Page route → redirect to login (or straight to the demo login)
+    if (demoAuth) return NextResponse.redirect(demoLoginUrl(pathname + request.nextUrl.search));
     const loginUrl = new URL('/login', request.url);
     return NextResponse.redirect(loginUrl);
   }
@@ -67,7 +80,8 @@ export default async function middleware(request: NextRequest) {
         { status: 401 }
       );
     }
-    // Page route → redirect to login
+    // Page route → redirect to login (or straight to the demo login)
+    if (demoAuth) return NextResponse.redirect(demoLoginUrl(pathname + request.nextUrl.search));
     const loginUrl = new URL('/login', request.url);
     return NextResponse.redirect(loginUrl);
   }
@@ -86,5 +100,5 @@ export default async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/api/admin/:path*'],
+  matcher: ['/dashboard/:path*', '/api/admin/:path*', '/login'],
 };

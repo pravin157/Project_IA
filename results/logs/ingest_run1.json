@@ -1,0 +1,62 @@
+{
+ "run_id": 1,
+ "status": "succeeded",
+ "counts": {
+  "articles_in_source": 384,
+  "source_errors": 0,
+  "source_skipped": 0,
+  "new_revisions": 384,
+  "new_chunks": 2285,
+  "image_refs_new": {
+   "stored": 2132,
+   "failed": 1,
+   "rejected": 0,
+   "retried_ok": 0
+  },
+  "images": {
+   "reused": 0,
+   "fetched": 2128,
+   "failed": 1,
+   "rejected": 0
+  },
+  "embeddings": {
+   "minilm.1110a243.hc-v1-t192-o32": {
+    "missing": 2285,
+    "reused": 0,
+    "embedded": 2285,
+    "seconds": 128.067,
+    "batches": 72,
+    "chunks_per_second": 17.84
+   },
+   "bge-small.5c38ec7c.hc-v1-t192-o32": {
+    "missing": 2285,
+    "reused": 0,
+    "embedded": 2285,
+    "seconds": 273.617,
+    "batches": 72,
+    "chunks_per_second": 8.35
+   },
+   "e5-base.f52bf8ec.hc-v1-t192-o32": {
+    "missing": 2285,
+    "reused": 0,
+    "embedded": 2285,
+    "seconds": 728.708,
+    "batches": 72,
+    "chunks_per_second": 3.14
+   }
+  },
+  "missing_from_source": [],
+  "deactivated": [],
+  "published_changed": 384,
+  "published_unchanged": 0,
+  "publish_blocked": 0
+ },
+ "errors": [],
+ "timings": {
+  "scan_s": 15.915,
+  "image_fetch_s": 190.209,
+  "revisions_chunks_s": 16.117,
+  "publish_s": 0.686,
+  "total_s": 1361.178
+ }
+}

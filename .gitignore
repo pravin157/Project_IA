@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/.playwright-mcp/
 
 # next.js
 /.next/
@@ -32,6 +33,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +41,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local Obsidian vault used as the help-article import source; approved
+# articles are committed under content/help-articles/ instead
+/vault/
+.obsidian/
+
+# IntoAEC knowledge base (Python): local env, downloaded images, caches, bulky generated output
+/.venv/
+/storage/
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/results/per_query/
+/results/per_query_results.jsonl
+/results/logs/*.log
+/results/logs/*.out
