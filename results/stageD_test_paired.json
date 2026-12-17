@@ -1,0 +1,53 @@
+{
+ "baseline": "vector[minilm.1110a243.hc-v1-t192-o32]-ann-ef40",
+ "paired_ndcg10_diff_vs_locked": {
+  "lexical-fts[hc-v1-t192-o32]": {
+   "mean_diff": -0.1975292982298591,
+   "ci95": [
+    -0.2593983924697362,
+    -0.13654686627708706
+   ],
+   "significant": true
+  },
+  "vector[bge-small.5c38ec7c.hc-v1-t192-o32]": {
+   "mean_diff": -0.0012381449855638636,
+   "ci95": [
+    -0.03312735184880052,
+    0.029916947060513455
+   ],
+   "significant": false
+  },
+  "vector[bge-small.5c38ec7c.hc-v1-t224-o40]": {
+   "mean_diff": -0.004606518721685038,
+   "ci95": [
+    -0.03220768702941889,
+    0.023517876187269873
+   ],
+   "significant": false
+  },
+  "vector[e5-base.f52bf8ec.hc-v1-t192-o32]": {
+   "mean_diff": 0.015328092707502846,
+   "ci95": [
+    -0.014492788747673574,
+    0.043733172932146486
+   ],
+   "significant": false
+  },
+  "hybrid-rrf60[minilm.1110a243.hc-v1-t192-o32]": {
+   "mean_diff": -0.02934773526739834,
+   "ci95": [
+    -0.06686747377158542,
+    0.004955109974590745
+   ],
+   "significant": false
+  },
+  "vector[minilm.1110a243.hc-v1-t192-o32]": {
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "significant": false
+  }
+ }
+}

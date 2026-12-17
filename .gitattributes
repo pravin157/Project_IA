@@ -1,0 +1,4 @@
+# Help articles are edited through the GitHub API; keep LF everywhere so the
+# working tree, the repository and the editor all see identical bytes.
+content/help-articles/**/*.md text eol=lf
+tests/help-articles/fixtures/**/*.md text eol=lf

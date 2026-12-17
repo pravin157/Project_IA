@@ -1,0 +1,49 @@
+{
+ "note": "Post-benchmark latency re-measure on DEV after exact-path query fix (kb/retrieval/search.py). Relevance unchanged (identical rankings). Test split NOT re-run.",
+ "systems": {
+  "vector[minilm.1110a243.hc-v1-t192-o32]": {
+   "end_to_end_ms": {
+    "n": 270,
+    "p50": 64.906,
+    "p95": 120.151,
+    "mean": 74.202
+   },
+   "query_embed_ms": {
+    "n": 270,
+    "p50": 20.919,
+    "p95": 56.772,
+    "mean": 28.8
+   },
+   "db_ms": {
+    "n": 270,
+    "p50": 36.45,
+    "p95": 49.187,
+    "mean": 36.709
+   },
+   "reps": 3,
+   "warmup_queries": 5
+  },
+  "vector[minilm.1110a243.hc-v1-t192-o32]-ann-ef40": {
+   "end_to_end_ms": {
+    "n": 270,
+    "p50": 31.132,
+    "p95": 49.172,
+    "mean": 33.767
+   },
+   "query_embed_ms": {
+    "n": 270,
+    "p50": 19.617,
+    "p95": 35.705,
+    "mean": 22.183
+   },
+   "db_ms": {
+    "n": 270,
+    "p50": 4.603,
+    "p95": 6.455,
+    "mean": 4.728
+   },
+   "reps": 3,
+   "warmup_queries": 5
+  }
+ }
+}

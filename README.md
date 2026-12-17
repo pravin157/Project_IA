@@ -34,3 +34,13 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Help-article knowledge base (Python, local)
+
+`kb/` turns the approved Markdown in `content/help-articles/` into a searchable PostgreSQL + pgvector
+index, with screenshots stored as local files, and benchmarks embedding models on the real articles.
+Setup, commands and design: [docs/knowledge-base.md](docs/knowledge-base.md). Results:
+[results/benchmark_summary.md](results/benchmark_summary.md).
+
+Use [the Freshdesk sync and smart search guide](docs/knowledge-base.md#sync-from-freshdesk-and-smart-search-on-the-website)
+to set up these features on a local or self-hosted portal.

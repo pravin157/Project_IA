@@ -1,0 +1,36 @@
+{
+ "corpus_manifest_sha256": "2f053240bb95c22778ddd11ee4139c0e44ae567c02b2104c3191d74ce6356dd1",
+ "counts": {
+  "answerable": 156,
+  "by_split": {
+   "dev": 90,
+   "test": 86
+  },
+  "by_split_answerable": {
+   "dev": 78,
+   "test": 78
+  },
+  "by_type": {
+   "abbrev": 6,
+   "exact": 64,
+   "hardneg": 6,
+   "howto": 9,
+   "natural": 27,
+   "oos": 20,
+   "paraphrase": 38,
+   "typo": 3,
+   "vague": 3
+  },
+  "evidence_spans": 177,
+  "groups": 154,
+  "out_of_scope": 20,
+  "relevance_judgments": 229,
+  "total": 176
+ },
+ "dataset_sha256": "7b0c471274987dca4498932b2a2900f59dc0c01fd85b5832097ab79d661d6c44",
+ "dataset_version": "eval_v1",
+ "dev_fraction_target": 0.4,
+ "provenance": "synthetic: authored by Claude (LLM) from the corpus text on 2026-12-16; NOT human-reviewed",
+ "review_status": "unreviewed (no human review performed yet)",
+ "split_seed": "intoaec-eval-v1-seed-20261216"
+}

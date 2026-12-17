@@ -1,0 +1,88 @@
+{
+ "best_by_primary": "vector[bge-small.5c38ec7c.hc-v1-t224-o40]",
+ "near_equivalent": [
+  "vector[bge-small.5c38ec7c.hc-v1-t128-o16]",
+  "vector[bge-small.5c38ec7c.hc-v1-t224-o40]",
+  "vector[bge-small.5c38ec7c.hc-v1-t384-o64]",
+  "vector[minilm.1110a243.hc-v1-t128-o16]",
+  "vector[minilm.1110a243.hc-v1-t192-o32]",
+  "vector[minilm.1110a243.hc-v1-t192-o32-nh]"
+ ],
+ "chosen": "vector[minilm.1110a243.hc-v1-t192-o32]",
+ "chosen_profile": "minilm.1110a243.hc-v1-t192-o32",
+ "comparisons": [
+  {
+   "vs": "vector[bge-small.5c38ec7c.hc-v1-t128-o16]",
+   "diff_vs_best": {
+    "mean_diff": 0.013353318914815641,
+    "ci95": [
+     -0.005470705468268268,
+     0.03460708153409313
+    ],
+    "significant": false
+   },
+   "recall5_within_0.05": true
+  },
+  {
+   "vs": "vector[bge-small.5c38ec7c.hc-v1-t192-o32]",
+   "diff_vs_best": {
+    "mean_diff": 0.01632907433329006,
+    "ci95": [
+     0.0029724383606381096,
+     0.033805240839260196
+    ],
+    "significant": true
+   },
+   "recall5_within_0.05": true
+  },
+  {
+   "vs": "vector[bge-small.5c38ec7c.hc-v1-t384-o64]",
+   "diff_vs_best": {
+    "mean_diff": 0.001087944676102778,
+    "ci95": [
+     -0.02427426259831377,
+     0.030092644247030752
+    ],
+    "significant": false
+   },
+   "recall5_within_0.05": true
+  },
+  {
+   "vs": "vector[minilm.1110a243.hc-v1-t128-o16]",
+   "diff_vs_best": {
+    "mean_diff": 0.010580378498421562,
+    "ci95": [
+     -0.03012253286851486,
+     0.05467038278918466
+    ],
+    "significant": false
+   },
+   "recall5_within_0.05": true
+  },
+  {
+   "vs": "vector[minilm.1110a243.hc-v1-t192-o32]",
+   "diff_vs_best": {
+    "mean_diff": 0.006876103500860536,
+    "ci95": [
+     -0.03331483882281144,
+     0.048321774251178645
+    ],
+    "significant": false
+   },
+   "recall5_within_0.05": true
+  },
+  {
+   "vs": "vector[minilm.1110a243.hc-v1-t192-o32-nh]",
+   "diff_vs_best": {
+    "mean_diff": 0.04202873961753325,
+    "ci95": [
+     -0.003742646026911627,
+     0.0880973685597865
+    ],
+    "significant": false
+   },
+   "recall5_within_0.05": true
+  }
+ ],
+ "rule": "Pre-declared rule: highest dev nDCG@10 among vector systems; any system whose paired bootstrap\n    difference to the best is not significant AND whose Recall@5 is within 0.05 is 'near-equivalent';\n    among near-equivalent systems prefer lower p95 end-to-end latency, then smaller weights."
+}
