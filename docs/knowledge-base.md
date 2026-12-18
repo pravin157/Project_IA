@@ -125,8 +125,7 @@ After bootstrap you may delete the `KB_ADMIN_DATABASE_URL` line. Everything else
 
 After [setting up the database](#2-one-time-setup) and publishing articles with an active search
 profile, run `.venv\Scripts\python -m kb.cli service-token` once from the repository root. It sets up
-the shared token in `.env.kb` and `.env.local`. Add the portal login emails allowed to sync to
-`HELP_ARTICLES_EDITOR_EMAILS` in `.env.local` as a comma-separated list.
+the shared token in `.env.kb` and `.env.local`.
 
 Keep these three processes running. Run Python and Next.js in separate terminals in the repository root.
 
@@ -141,7 +140,7 @@ screenshots with results. Append `?mode=keyword` to use keyword search, or add `
 existing query. The portal falls back to keyword search if the Python service is unavailable.
 Smart search returns the nearest matches, including for out-of-scope questions.
 
-Editors can use **Check for updates** to preview changes, then **Sync now** to pull them. Sync updates
+Any signed-in user can use **Check for updates** to preview changes, then **Sync now** to pull them. Sync updates
 the Markdown and refreshes the index for the active profile. It copies previous versions into
 `storage/sync-archive/<timestamp>/replaced/` and moves articles removed from Freshdesk to the `removed/`
 directory under the same timestamp. An incomplete crawl skips removals. A complete crawl also skips

@@ -24,8 +24,6 @@ export interface HelpArticlesConfig {
   baseBranch: string;
   writesEnabled: boolean;
   credentials: GitHubAppCredentials | GitHubTokenCredentials | null;
-  /** Lower-cased emails allowed to propose edits. Empty = nobody. */
-  editorEmails: ReadonlySet<string>;
   /** Problems that make GitHub reads/writes unavailable (non-secret messages). */
   configErrors: string[];
 }
@@ -42,8 +40,10 @@ export function isSafeContentRoot(value: string): boolean {
   return parts.every((p) => p !== '' && p !== '.' && p !== '..' && !p.startsWith('.') && /^[A-Za-z0-9 _.'&-]+$/.test(p));
 }
 
-function readBool(value: string | undefined): boolean {
-  return value?.trim().toLowerCase() === 'true';
+/** On unless set to something other than "true", so a typo turns submissions off, not on. */
+function readWritesEnabled(value: string | undefined): boolean {
+  const normalized = value?.trim().toLowerCase();
+  return !normalized || normalized === 'true';
 }
 
 /** Reads config from an env object (injectable for tests). */
@@ -87,21 +87,13 @@ export function loadHelpArticlesConfig(env: NodeJS.ProcessEnv = process.env): He
   }
   if (!credentials) configErrors.push('GitHub credentials are not configured.');
 
-  const editorEmails = new Set(
-    (env.HELP_ARTICLES_EDITOR_EMAILS ?? '')
-      .split(',')
-      .map((e) => e.trim().toLowerCase())
-      .filter((e) => /^[^\s@]+@[^\s@]+$/.test(e))
-  );
-
   return {
     contentRoot,
     owner,
     repo,
     baseBranch,
-    writesEnabled: readBool(env.HELP_ARTICLES_WRITES_ENABLED),
+    writesEnabled: readWritesEnabled(env.HELP_ARTICLES_WRITES_ENABLED),
     credentials,
-    editorEmails,
     configErrors,
   };
 }
@@ -119,7 +111,7 @@ export function isGitHubConfigured(config: HelpArticlesConfig): boolean {
 /** Why submissions are unavailable, or null when they are allowed. */
 export function writeDisabledReason(config: HelpArticlesConfig): string | null {
   if (!config.writesEnabled) {
-    return 'Submitting changes is turned off for this environment (HELP_ARTICLES_WRITES_ENABLED is not true).';
+    return 'Submitting changes is turned off for this environment (HELP_ARTICLES_WRITES_ENABLED is set, but not to true).';
   }
   if (!isGitHubConfigured(config)) {
     return `GitHub integration is not configured: ${config.configErrors.join(' ')}`;
