@@ -19,7 +19,6 @@ let assetGET: Handler;
 
 beforeAll(async () => {
   Object.assign(process.env, {
-    HELP_ARTICLES_EDITOR_EMAILS: 'editor@intoaec.ai, other@intoaec.ai',
     HELP_ARTICLES_WRITES_ENABLED: 'false',
     HELP_ARTICLES_CONTENT_ROOT: 'content/help-articles',
   });
@@ -61,10 +60,10 @@ const validBody = {
 };
 
 describe('editor revision endpoint', () => {
-  it('rejects anonymous and non-editor users', async () => {
+  it('rejects anonymous users and accepts any signed-in user', async () => {
     expect((await revisionGET(new Request(`${ORIGIN}/x`), params({ articleId: '1060000154481' }))).status).toBe(401);
-    session.user = salesUser; // role "admin" alone does not grant editing
-    expect((await revisionGET(new Request(`${ORIGIN}/x`), params({ articleId: '1060000154481' }))).status).toBe(403);
+    session.user = salesUser;
+    expect((await revisionGET(new Request(`${ORIGIN}/x`), params({ articleId: '1060000154481' }))).status).toBe(200);
   });
 
   it('serves the deployed snapshot with writes disabled when GitHub is not configured', async () => {
@@ -84,7 +83,7 @@ describe('editor revision endpoint', () => {
 });
 
 describe('proposal endpoint', () => {
-  it('rejects cross-origin requests even from editors', async () => {
+  it('rejects cross-origin requests even from signed-in users', async () => {
     session.user = editor;
     expect((await proposalsPOST(post(validBody, { origin: 'https://evil.example' }))).status).toBe(403);
     const noOrigin = post(validBody, { 'sec-fetch-site': 'cross-site' });
@@ -92,10 +91,8 @@ describe('proposal endpoint', () => {
     expect((await proposalsPOST(noOrigin)).status).toBe(403);
   });
 
-  it('requires authentication and editor rights', async () => {
+  it('requires authentication', async () => {
     expect((await proposalsPOST(post(validBody))).status).toBe(401);
-    session.user = salesUser;
-    expect((await proposalsPOST(post({ ...validBody, role: 'editor' }))).status).toBe(403);
   });
 
   it('enforces content type and body size', async () => {
@@ -119,12 +116,12 @@ describe('other endpoints', () => {
   it('session endpoint exposes only the edit capability', async () => {
     expect((await sessionGET()).status).toBe(401);
     session.user = salesUser;
-    expect(await (await sessionGET()).json()).toEqual({ authenticated: true, canEdit: false });
+    expect(await (await sessionGET()).json()).toEqual({ authenticated: true, canEdit: true });
     session.user = editor;
     expect(await (await sessionGET()).json()).toEqual({ authenticated: true, canEdit: true });
   });
 
-  it('proposal status requires an editor and a numeric PR id', async () => {
+  it('proposal status requires a session and a numeric PR id', async () => {
     expect((await statusGET(new Request(`${ORIGIN}/x`), params({ number: '1' }))).status).toBe(401);
     session.user = editor;
     expect((await statusGET(new Request(`${ORIGIN}/x`), params({ number: 'abc' }))).status).toBe(404);
