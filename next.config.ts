@@ -6,6 +6,11 @@ import type { NextConfig } from "next";
 const helpArticleContent = ["./content/help-articles/**/*"];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Requests that pass through the proxy are cut off at 10 MB by default; article
+    // uploads may be 25 MB (checked in the upload route and the KB service).
+    proxyClientMaxBodySize: "26mb",
+  },
   outputFileTracingIncludes: {
     "/dashboard/help-articles": helpArticleContent,
     "/dashboard/help-articles/**": helpArticleContent,

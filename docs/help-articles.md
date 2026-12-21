@@ -3,7 +3,7 @@
 Two sections of the IntoAEC Admin Portal dashboard:
 
 - **Help Articles** (`/dashboard/help-articles`): a read-only, searchable reader for every signed-in portal user.
-- **Manage Articles** (`/dashboard/help-articles/manage`): a restricted editor. Approved editors change one article at a time. Submitting opens a GitHub pull request. **Nothing is published until a maintainer reviews and merges that PR and the production deployment succeeds.**
+- **Manage Articles** (`/dashboard/help-articles/manage`): an editor for every signed-in portal user. Users change one article at a time. Submitting opens a GitHub pull request. **Nothing is published until a maintainer reviews and merges that PR and the production deployment succeeds.**
 
 The portal never merges, never pushes to the base branch, and never runs `git` or the shell at runtime. All GitHub calls go to the REST API from server code only.
 
@@ -19,7 +19,7 @@ content/help-articles/**.md   (committed Markdown, deployed with the app)
         └─ src/modules/help-articles/                        pages + shared Markdown renderer
                                                              
 Editor submit ──► POST /api/admin/help-articles/proposals
-                    same-origin check → session → editor allowlist → rate limit → validation
+                    same-origin check → session → rate limit → validation
                     └─ proposal-service.ts → GitHub REST: branch → commit (one file) → pull request
 ```
 
@@ -34,7 +34,9 @@ Editor submit ──► POST /api/admin/help-articles/proposals
 | Import script | `scripts/import-help-articles.mjs` |
 | Tests | `tests/help-articles/` (GitHub is always mocked) |
 
-The article ID is the Freshdesk `article_id` from frontmatter. URLs look like `/dashboard/help-articles/1060000154481`, and they stay the same when a title or folder changes.
+Any signed-in user can also add an article from a PDF (including scans), DOCX, CSV or Excel file at `/dashboard/help-articles/upload`. That goes through the local Python service, not GitHub: see [Uploading an article](knowledge-base.md#uploading-an-article). The three questions under the search bar (`FaqSection.tsx`) are a fixed list; each links to one article.
+
+The article ID is the Freshdesk `article_id` from frontmatter (`manual_…` for uploaded articles). URLs look like `/dashboard/help-articles/1060000154481`, and they stay the same when a title or folder changes.
 
 ---
 
@@ -58,7 +60,7 @@ cp .env.example .env.local          # then edit .env.local
 npm run dev
 ```
 
-Sign in, then open **Knowledge Base → Help Articles**. To see **Manage Articles**, put your login email in `HELP_ARTICLES_EDITOR_EMAILS` in `.env.local` and restart the dev server.
+Sign in, then open **Knowledge Base → Help Articles**. **Manage Articles** is available to every signed-in user.
 
 In development the corpus reloads from disk a few seconds after a file changes. In production it is read once per server instance.
 
@@ -136,16 +138,12 @@ https://www.youtube.com/watch?v=GkOMIAY-THQ
 
 ## 5. Who can edit
 
-Authorization is an explicit email allowlist, and it is **deny by default**:
+Every signed-in portal user can edit articles and sync from Freshdesk, whatever their role. No environment variable is needed.
 
-```
-HELP_ARTICLES_EDITOR_EMAILS=writer@intoaec.ai,lead@intoaec.ai
-```
-
-- Matching is case-insensitive on the email in the signed-in portal session.
-- Signing up (role `user`) **never** grants editor access.
-- Non-editors don't see the **Manage Articles** menu item, and they get an access-denied page and `403` from the APIs.
-- To change editors, update the variable in Vercel and redeploy.
+- Signed-out visitors are sent to the login page, and the APIs return `401`.
+- Login and sign-up accept only `@intoaec.ai` addresses. Sign-up does **not** send a confirmation email, so it does not prove that the person owns the address.
+- An edit only opens a pull request, so a maintainer still reviews it before it is published. A Freshdesk sync has no review step: it updates the Markdown files on the server that runs it.
+- The rule is in `toActor` in `src/backend/help-articles/authorization.ts`.
 
 ---
 
@@ -170,8 +168,7 @@ All of them are server-only. **Never** add a `NEXT_PUBLIC_` prefix. A test fails
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `HELP_ARTICLES_CONTENT_ROOT` | `content/help-articles` | Repo-relative content folder |
-| `HELP_ARTICLES_EDITOR_EMAILS` | *(empty → nobody)* | Editor allowlist |
-| `HELP_ARTICLES_WRITES_ENABLED` | `false` | Must be exactly `true` to allow submissions |
+| `HELP_ARTICLES_WRITES_ENABLED` | `true` | Any value other than `true` turns submissions off. They also need the GitHub settings below |
 | `HELP_ARTICLES_GITHUB_OWNER` | — | Repo owner |
 | `HELP_ARTICLES_GITHUB_REPO` | — | Repo name |
 | `HELP_ARTICLES_BASE_BRANCH` | `main` | Branch the PRs target |
@@ -234,8 +231,8 @@ GitHub is replaced by an in-memory fake (`tests/help-articles/support/fake-githu
 ## 11. Deployment (Vercel)
 
 - `next.config.ts` includes `content/help-articles/**` in the output tracing for the help-article routes, so the Markdown ships with the serverless functions.
-- **Production:** set the GitHub App variables, owner/repo/base branch, `HELP_ARTICLES_EDITOR_EMAILS`, and `HELP_ARTICLES_WRITES_ENABLED=true` only after the app is installed and branch protection is on.
-- **Preview:** leave `HELP_ARTICLES_WRITES_ENABLED` unset or `false`. Previews are read-only.
+- **Production:** set the GitHub App variables, and owner/repo/base branch. Submissions start working as soon as these are set, so turn on branch protection first.
+- **Preview:** set `HELP_ARTICLES_WRITES_ENABLED=false` to keep previews read-only.
 - Store the private key as an encrypted Vercel environment variable. Never commit it, and never put it in a `NEXT_PUBLIC_` variable.
 
 ### How a change goes live

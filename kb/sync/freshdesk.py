@@ -7,6 +7,9 @@ Convert ``div.fw-content--single-article`` to Markdown with markdownify (ATX hea
 Write   only files whose bytes change, atomically. Articles that disappeared from the portal are
         MOVED to an archive folder (never deleted), and only when the crawl was complete.
 
+Articles uploaded in the portal (``source: manual_upload``) are not on Freshdesk. The sync never updates,
+moves or archives them, and they do not count towards the missing-article safety limit.
+
 Only public portal pages are read (no API key, no login). Requests are limited to the configured
 portal host over HTTPS, use a small thread pool, retry 429/5xx and never follow off-host redirects.
 """
@@ -50,6 +53,9 @@ _ARTICLE_HREF = re.compile(r"^/en/support/solutions/articles/(\d+)(-[^/?#]*)?$")
 _COUNT_SUFFIX = re.compile(r"\s*\((\d+)\)\s*$")
 _MODIFIED = re.compile(r"Modified on\s+(.+?)\s+by\b", re.S)
 _ID_RE = re.compile(r"^\d{6,20}$")
+# Manually uploaded articles: the id prefix can never match a (numeric) Freshdesk id.
+MANUAL_ID_PREFIX = "manual_"
+MANUAL_SOURCE = "manual_upload"
 _BAD_NAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 _EMPTY_HEADING = re.compile(r"^#{1,6}[ \t]*$", re.M)
 
@@ -314,6 +320,7 @@ class LocalArticle:
     article_id: str
     rel_path: Path
     raw: str
+    manual: bool = False  # uploaded in the portal, not managed by this sync
 
 
 def scan_local(root: Path) -> tuple[dict[str, LocalArticle], list[str]]:
@@ -323,24 +330,27 @@ def scan_local(root: Path) -> tuple[dict[str, LocalArticle], list[str]]:
         if any(part.startswith(".") for part in p.relative_to(root).parts) or p.is_symlink():
             continue
         raw = p.read_text(encoding="utf-8")
-        aid = None
+        aid, source = None, None
         if raw.startswith("---\n"):
             try:
                 fm = yaml.safe_load(raw.split("---\n", 2)[1]) or {}
                 aid = str(fm.get("article_id") or "").strip() or None
+                source = fm.get("source")
             except (yaml.YAMLError, IndexError):
                 aid = None
         if not aid:
             m = re.search(r"-(\d{6,20})\.md$", p.name)
             aid = m.group(1) if m else None
         rel = p.relative_to(root)
+        if not aid and (m := re.search(rf"-({MANUAL_ID_PREFIX}\w+)\.md$", p.name)):
+            aid = m.group(1)
         if not aid:
             problems.append(f"{rel.as_posix()}: no article id")
             continue
         if aid in out:
             problems.append(f"{rel.as_posix()}: duplicate article id {aid}")
             continue
-        out[aid] = LocalArticle(aid, rel, raw)
+        out[aid] = LocalArticle(aid, rel, raw, source == MANUAL_SOURCE or aid.startswith(MANUAL_ID_PREFIX))
     return out, problems
 
 
@@ -374,7 +384,7 @@ class SyncResult:
         return d
 
 
-def _atomic_write(path: Path, text: str) -> None:
+def atomic_write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.write_bytes(text.encode("utf-8"))
@@ -461,6 +471,10 @@ def plan_and_apply(root: Path, archive_root: Path, remote: list[RemoteArticle], 
         text = render_file(a)
         rel = relative_path_for(a)
         cur = local.get(a.article_id)
+        if cur and cur.manual:
+            result.errors.append(f"article {a.article_id} is a manual upload here; the Freshdesk version was not applied")
+            skipped += 1
+            continue
         same = cur is not None and normalized(cur.raw) == normalized(text)
         if same and cur.rel_path == rel:
             continue  # only whitespace differs: keep the local bytes, no churn
@@ -477,15 +491,16 @@ def plan_and_apply(root: Path, archive_root: Path, remote: list[RemoteArticle], 
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(cur.raw.encode("utf-8"))
             result.archived_dir = (archive_root / stamp).name
-        _atomic_write(root / rel, text)
+        atomic_write(root / rel, text)
         if cur and cur.rel_path != rel:
             (root / cur.rel_path).unlink()
-    missing = [l for aid, l in local.items() if aid not in remote_ids]
+    scraped = [l for l in local.values() if not l.manual]
+    missing = [l for l in scraped if l.article_id not in remote_ids]
     if missing:
         if not complete:
             result.errors.append(f"{len(missing)} local article(s) were not found on the portal; not archived "
                                  "because the crawl was incomplete")
-        elif local and len(missing) > max(3, MAX_ARCHIVE_FRACTION * len(local)):
+        elif len(missing) > max(3, MAX_ARCHIVE_FRACTION * len(scraped)):
             result.errors.append(f"{len(missing)} local articles are missing on the portal (more than "
                                  f"{int(MAX_ARCHIVE_FRACTION * 100)}%); not archived as a safety measure")
         else:
@@ -526,7 +541,8 @@ def _remove_empty_dirs(root: Path) -> None:
 
 
 def sync(content_root: Path, archive_root: Path, portal: str = DEFAULT_PORTAL, dry_run: bool = False,
-         progress=None, client: PortalClient | None = None) -> SyncResult:
+         progress=None, client: PortalClient | None = None, before_write=None) -> SyncResult:
+    """``before_write`` is called after the crawl, just before local files are compared and changed."""
     result = SyncResult(portal=validate_portal(portal))
     client = client or PortalClient(result.portal)
     try:
@@ -536,6 +552,8 @@ def sync(content_root: Path, archive_root: Path, portal: str = DEFAULT_PORTAL, d
         result.complete_crawl = complete
         if not remote:
             raise SyncError("the portal returned no articles; nothing was changed")
+        if before_write and not dry_run:
+            before_write()
         if progress:
             progress(phase="writing", message="Comparing with local articles")
         plan_and_apply(content_root, archive_root, remote, complete, dry_run, result)

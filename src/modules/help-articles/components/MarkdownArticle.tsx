@@ -30,6 +30,8 @@ export interface MarkdownArticleProps {
   knownAssets: ReadonlySet<string>;
   /** Highlight unresolved links/images more strongly (editor preview). */
   showIssues?: boolean;
+  /** Where local images are served from, when not the published content folder (upload preview). */
+  localImageUrl?: (storageKey: string) => string;
 }
 
 /** remark plugin: numbers images so generic alt text can say "Screenshot 3". */
@@ -107,7 +109,7 @@ const prop = (properties: Record<string, unknown> | undefined, name: string): st
   return typeof value === 'string' ? value : '';
 };
 
-export function MarkdownArticle({ body, title, articleDir, knownArticleIds, knownAssets, showIssues = false }: MarkdownArticleProps) {
+export function MarkdownArticle({ body, title, articleDir, knownArticleIds, knownAssets, showIssues = false, localImageUrl }: MarkdownArticleProps) {
   const issueClass = showIssues ? 'bg-amber-100 text-amber-900 ring-1 ring-amber-300' : '';
 
   const components: Components = {
@@ -183,7 +185,8 @@ export function MarkdownArticle({ body, title, articleDir, knownArticleIds, know
       const altText = alt?.trim() || `Screenshot${index ? ` ${index}` : ''} from “${title}”`;
       const asset = resolveImageSource(typeof src === 'string' ? src : '', altText, articleDir, knownAssets);
       if ((asset.status === 'remote' || asset.status === 'local') && asset.resolvedUrl) {
-        return <ArticleImage src={asset.resolvedUrl} alt={altText} />;
+        const url = asset.storageKey && localImageUrl ? localImageUrl(asset.storageKey) : asset.resolvedUrl;
+        return <ArticleImage src={url} alt={altText} />;
       }
       return (
         <span className={`my-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 ${showIssues ? 'ring-1 ring-amber-300' : ''}`} role="note">

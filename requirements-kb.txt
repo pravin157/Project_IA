@@ -17,4 +17,8 @@ markdownify==1.2.0
 beautifulsoup4==4.12.2
 lxml==5.3.2
 psutil==7.0.0
+# Article uploads. Keep PyMuPDF below 1.27: newer releases also install an ONNX layout model,
+# which uploads must not use. PyMuPDF is licensed under AGPL-3.0 or a commercial licence.
+PyMuPDF==1.26.7
+python-docx==1.2.0
 pytest==9.0.3

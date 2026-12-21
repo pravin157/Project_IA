@@ -97,9 +97,14 @@ def _rank(conn, system: dict, query: str, embedder=None) -> tuple[list[tuple], d
 
 
 def run_system(conn, system: dict, cases: list[dict], embedder=None) -> list[dict]:
+    return score_cases(system, cases, lambda query: _rank(conn, system, query, embedder))
+
+
+def score_cases(system: dict, cases: list[dict], rank) -> list[dict]:
+    """``rank(query)`` returns (ranked chunk rows with scores, timings), see ``_rank``."""
     out = []
     for c in cases:
-        ranked, t = _rank(conn, system, c["query"], embedder)
+        ranked, t = rank(c["query"])
         chunk_rows = [r for r, _ in ranked]
         score = {r[0]: s for r, s in ranked}
         arts = collapse_articles(chunk_rows)[:ARTICLE_K]
@@ -118,7 +123,8 @@ def run_system(conn, system: dict, cases: list[dict], embedder=None) -> list[dic
         }
         if c["answerable"]:
             rec["metrics"] = M.article_metrics([r[1] for r in arts], c["relevant"])
-            rec["metrics"].update(M.evidence_metrics([(r[1], r[7], r[8]) for r in chunk_rows[:10]], c["evidence"]))
+            if c["evidence"]:
+                rec["metrics"].update(M.evidence_metrics([(r[1], r[7], r[8]) for r in chunk_rows[:10]], c["evidence"]))
         out.append(rec)
     return out
 

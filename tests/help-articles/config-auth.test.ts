@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jwtVerify } from 'jose';
 import { loadHelpArticlesConfig, writeDisabledReason, isGitHubConfigured } from '@/backend/help-articles/config';
-import { canEditHelpArticles } from '@/backend/help-articles/authorization';
+import { toActor } from '@/backend/help-articles/authorization';
 import { createTokenProvider } from '@/backend/help-articles/github-auth';
 
 const base = {
@@ -14,11 +14,20 @@ const base = {
 const load = (env: Record<string, string>) => loadHelpArticlesConfig({ ...base, ...env } as NodeJS.ProcessEnv);
 
 describe('configuration', () => {
-  it('defaults to writes disabled, main, content/help-articles and no editors', () => {
+  it('defaults to writes enabled, main and content/help-articles, but needs GitHub credentials', () => {
     const config = load({ NODE_ENV: 'development' });
-    expect(config).toMatchObject({ writesEnabled: false, baseBranch: 'main', contentRoot: 'content/help-articles', credentials: null });
-    expect(config.editorEmails.size).toBe(0);
-    expect(writeDisabledReason(config)).toMatch(/turned off/);
+    expect(config).toMatchObject({ writesEnabled: true, baseBranch: 'main', contentRoot: 'content/help-articles', credentials: null });
+    expect(writeDisabledReason(config)).toMatch(/GitHub credentials are not configured/);
+  });
+
+  it('turns submissions off for any HELP_ARTICLES_WRITES_ENABLED value other than true or blank', () => {
+    const ready = { NODE_ENV: 'development', GITHUB_CONTENT_TOKEN: 't' };
+    for (const value of ['', ' ', 'true', ' TRUE ']) {
+      expect(writeDisabledReason(load({ ...ready, HELP_ARTICLES_WRITES_ENABLED: value })), `"${value}"`).toBeNull();
+    }
+    for (const value of ['false', 'FALSE', '0', 'off', 'ture']) {
+      expect(writeDisabledReason(load({ ...ready, HELP_ARTICLES_WRITES_ENABLED: value })), `"${value}"`).toMatch(/turned off/);
+    }
   });
 
   it('ignores the personal-access-token fallback in production', () => {
@@ -45,12 +54,11 @@ describe('configuration', () => {
     expect(load({ HELP_ARTICLES_BASE_BRANCH: 'main..x' }).configErrors.join()).toMatch(/BASE_BRANCH/);
   });
 
-  it('authorizes editing only via the normalized email allowlist', () => {
-    const config = load({ HELP_ARTICLES_EDITOR_EMAILS: ' Editor@IntoAEC.ai ,invalid, ' });
-    expect([...config.editorEmails]).toEqual(['editor@intoaec.ai']);
-    expect(canEditHelpArticles({ email: 'EDITOR@intoaec.ai' }, config)).toBe(true);
-    expect(canEditHelpArticles({ email: 'sales@intoaec.ai' }, config)).toBe(false);
-    expect(canEditHelpArticles(null, config)).toBe(false);
+  it('lets every signed-in user edit, whatever their role, and nobody else', () => {
+    expect(toActor({ sub: '42', email: 'writer@intoaec.ai', role: 'user' })).toMatchObject({ id: '42', canEdit: true });
+    expect(toActor({ sub: '7', email: 'sales@intoaec.ai', role: 'admin' })).toMatchObject({ id: '7', canEdit: true });
+    expect(toActor(null)).toBeNull();
+    expect(toActor({ sub: '', email: 'writer@intoaec.ai', role: 'user' })).toBeNull();
   });
 });
 

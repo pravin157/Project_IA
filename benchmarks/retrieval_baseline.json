@@ -1,0 +1,15 @@
+{
+ "created_at": "2026-12-20T08:07:08+00:00",
+ "profile_id": "minilm.1110a243.hc-v1-t192-o32",
+ "n": 78,
+ "metrics": {
+  "ndcg@10": 0.9161,
+  "recall@5": 0.953,
+  "hit@1": 0.859,
+  "hit@5": 0.9872,
+  "mrr@10": 0.9121,
+  "evidence_hit@1": 0.359,
+  "evidence_hit@5": 0.7308
+ },
+ "note": "Questions and relevance labels are synthetic (written by an LLM) and not human-reviewed."
+}

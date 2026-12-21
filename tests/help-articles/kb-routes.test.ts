@@ -23,7 +23,6 @@ let upstream: (url: string, init?: RequestInit) => Response = () => Response.jso
 
 beforeAll(async () => {
   Object.assign(process.env, {
-    HELP_ARTICLES_EDITOR_EMAILS: 'editor@intoaec.ai',
     KB_SERVICE_URL: 'http://127.0.0.1:8765',
     KB_SERVICE_TOKEN: TOKEN,
   });
@@ -70,12 +69,15 @@ describe('KB service config', () => {
 });
 
 describe('Freshdesk sync endpoint', () => {
-  it('requires a signed-in editor', async () => {
+  it('requires a session', async () => {
     expect((await syncGET()).status).toBe(401);
-    session.user = reader;
-    expect((await syncGET()).status).toBe(403);
-    expect((await syncPOST(post({}))).status).toBe(403);
+    expect((await syncPOST(post({}))).status).toBe(401);
     expect(calls).toHaveLength(0);
+  });
+
+  it('is open to any signed-in user', async () => {
+    session.user = reader;
+    expect((await syncGET()).status).toBe(200);
   });
 
   it('refuses cross-site POSTs before doing anything', async () => {

@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { AlertTriangle, Eye, GitPullRequest, PencilLine, SearchX } from 'lucide-react';
+import { AlertTriangle, Eye, GitPullRequest, PencilLine, SearchX, Upload } from 'lucide-react';
 import type { ArticleSummary, PendingProposal } from '@/types/help-articles';
 import { getHelpArticleActor } from '@/backend/help-articles/authorization';
 import { writeDisabledReason } from '@/backend/help-articles/config';
 import { createDefaultDeps, listPendingProposals } from '@/backend/help-articles/proposal-service';
 import { searchDocuments } from '@/backend/help-articles/search';
-import { HELP_ARTICLES_BASE_PATH, articleHref, editArticleHref } from '@/shared/help-articles/links';
+import { HELP_ARTICLES_BASE_PATH, UPLOAD_ARTICLE_PATH, articleHref, editArticleHref } from '@/shared/help-articles/links';
 import { AccessDenied } from '../components/AccessDenied';
 import { ArticleSearchBox } from '../components/ArticleSearchBox';
 import { FolderFilter } from '../components/FolderFilter';
 import { StateMessage } from '../components/StateMessage';
-import { buttonSmall, cardClass, containerClass, pageClass } from '../components/ui';
+import { buttonPrimary, buttonSmall, cardClass, containerClass, pageClass } from '../components/ui';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? '';
@@ -52,11 +52,17 @@ export default async function ManageArticlesPage({ searchParams }: { searchParam
   return (
     <div className={pageClass}>
       <div className={containerClass}>
-        <header className="mb-6">
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Manage Articles</h1>
-          <p className="mt-1 max-w-2xl text-sm text-slate-500">
-            Propose changes to help articles. Each submission opens a pull request for review; changes are published only after a maintainer merges it and the production deployment succeeds.
-          </p>
+        <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Manage Articles</h1>
+            <p className="mt-1 max-w-2xl text-sm text-slate-500">
+              Propose changes to help articles. Each submission opens a pull request for review; changes are published only after a maintainer merges it and the production deployment succeeds.
+            </p>
+          </div>
+          <Link href={UPLOAD_ARTICLE_PATH} className={`${buttonPrimary} shrink-0`}>
+            <Upload className="h-4 w-4" aria-hidden />
+            Upload article
+          </Link>
         </header>
 
         {disabledReason && (

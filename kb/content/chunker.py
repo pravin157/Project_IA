@@ -270,11 +270,18 @@ def chunk_id_for(article_id: str, content_sha256: str, config_id: str, ordinal: 
     return hashlib.sha256(f"{article_id}|{content_sha256}|{config_id}|{ordinal}".encode()).hexdigest()[:32]
 
 
-def chunk_article(article_id: str, art: ParsedArticle, cfg: ChunkingConfig, counter: TokenCounter) -> list[Chunk]:
+def chunk_article(article_id: str, art: ParsedArticle, cfg: ChunkingConfig, counter: TokenCounter,
+                  embed=None) -> list[Chunk]:
+    """``embed`` is only used by the semantic strategy (see ``strategies.py``)."""
     md = art.normalized_markdown
-    units = build_units(md, cfg, counter)
+    if cfg.version == CHUNKER_VERSION:
+        groups = _pack(build_units(md, cfg, counter), cfg)
+    else:
+        from kb.content.strategies import group_units
+
+        groups = group_units(md, cfg, counter, embed)
     chunks: list[Chunk] = []
-    for group in _pack(units, cfg):
+    for group in groups:
         start, end = group[0].start, group[-1].end
         first_text = next(u for u in group if u.kind == "text")
         path = heading_path_at(art.headings, first_text.start)

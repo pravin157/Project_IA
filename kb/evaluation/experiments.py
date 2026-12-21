@@ -10,7 +10,9 @@ from __future__ import annotations
 import gc
 import json
 import logging
+import re
 import time
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -41,10 +43,11 @@ def make_config(target: int, overlap: int, enrich: bool = True) -> ChunkingConfi
 
 
 def parse_config_id(cfg_id: str) -> ChunkingConfig:
-    parts = cfg_id.split("-")  # hc-v1-t192-o32[-nh]
-    t = int(next(p for p in parts if p.startswith("t"))[1:])
-    o = int(next(p for p in parts if p.startswith("o"))[1:])
-    return make_config(t, o, enrich=not cfg_id.endswith("-nh"))
+    """``<strategy>-v<n>-t<target>-o<overlap>[-nh]``, for example ``hc-v1-t192-o32``."""
+    m = re.fullmatch(r"([a-z]+-v\d+)-t(\d+)-o(\d+)(-nh)?", cfg_id)
+    if not m:
+        raise ValueError(f"invalid chunking config id: {cfg_id!r}")
+    return replace(make_config(int(m[2]), int(m[3]), enrich=not m[4]), version=m[1])
 
 
 def embedder_factory(settings: Settings):

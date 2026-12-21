@@ -38,7 +38,6 @@ const env = (overrides: Record<string, string> = {}) =>
     HELP_ARTICLES_CONTENT_ROOT: CONTENT_ROOT,
     HELP_ARTICLES_WRITES_ENABLED: 'true',
     GITHUB_CONTENT_TOKEN: 'test-token',
-    HELP_ARTICLES_EDITOR_EMAILS: 'editor@intoaec.ai',
     ...overrides,
   } as NodeJS.ProcessEnv);
 

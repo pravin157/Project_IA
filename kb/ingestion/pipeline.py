@@ -344,12 +344,16 @@ def ingest(
     fetch_images: bool = True,
     retry_failed_images: bool = True,
     deactivate_missing: bool = False,
+    partial_source: bool = False,
     dry_run: bool = False,
     batch_size: int | None = None,
     publish: bool = True,
 ) -> IngestResult:
     if not conn.autocommit:
         raise ValueError("ingest() needs an autocommit connection; each block opens its own transaction")
+    # ``partial_source``: ``inventory`` holds only some articles (one upload), so nothing can be called missing.
+    if partial_source and (inventory is None or deactivate_missing):
+        raise ValueError("partial_source needs an explicit inventory and cannot deactivate missing articles")
     t_start = time.perf_counter()
     timings: dict = {}
     errors: list = []
@@ -490,7 +494,7 @@ def ingest(
                     else:
                         unchanged += 1
                 source_ids = [f.article_id for f in inv.files]
-                missing_ids = [r[0] for r in conn.execute(
+                missing_ids = [] if partial_source else [r[0] for r in conn.execute(
                     "SELECT article_id FROM articles WHERE is_active AND NOT (article_id = ANY(%s)) ORDER BY 1",
                     (source_ids,)).fetchall()]
                 if missing_ids and deactivate_missing and not inv.errors:
