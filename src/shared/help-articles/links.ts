@@ -21,6 +21,13 @@ const ALLOWED_IMAGE_SOURCES: Array<{ host: string; pathPrefix?: string; suffix?:
   { host: '.freshdeskusercontent.com', suffix: true },
 ];
 
+export const UPLOAD_ARTICLE_PATH = `${HELP_ARTICLES_BASE_PATH}/upload`;
+
+/** Runs the normal help-article search for a question. */
+export function searchHref(query: string): string {
+  return `${HELP_ARTICLES_BASE_PATH}?${new URLSearchParams({ q: query }).toString()}`;
+}
+
 export function articleHref(articleId: string): string {
   return `${HELP_ARTICLES_BASE_PATH}/${encodeURIComponent(articleId)}`;
 }

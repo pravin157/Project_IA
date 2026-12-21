@@ -144,6 +144,42 @@ export interface KbSyncState {
   last: KbSyncSummary | null;
 }
 
+export interface UploadArticleRef {
+  id: string;
+  title: string;
+  category: string;
+}
+
+/** Draft of a manually uploaded PDF, DOCX, CSV or Excel file, from extraction to publication. */
+export interface ArticleUpload {
+  id: string;
+  articleId: string;
+  fileName: string;
+  kind: 'pdf' | 'docx' | 'csv' | 'xlsx';
+  size: number;
+  /** Title suggested from the document. */
+  title: string;
+  /** Extracted body; images are referenced as `images/<articleId>/<name>`. */
+  markdown: string;
+  images: Array<{ name: string; width: number; height: number }>;
+  warnings: string[];
+  /** `ocrPages`: pages whose text was recognised from a scan. */
+  stats: { pages: number | null; ocrPages: number; words: number; headings: number; tables: number; listItems: number; images: number };
+  /** Existing articles with largely the same text. */
+  similar: Array<UploadArticleRef & { score: number }>;
+  status: 'ready' | 'publishing' | 'published' | 'failed';
+  message: string | null;
+  error: { code: string; message: string; article: UploadArticleRef | null } | null;
+  published: UploadArticleRef | null;
+}
+
+export interface UploadError {
+  ok: false;
+  code: string;
+  message: string;
+  article?: UploadArticleRef | null;
+}
+
 /** Editor revision returned by the protected revision endpoint. */
 export interface ArticleRevision {
   articleId: string;

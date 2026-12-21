@@ -322,6 +322,44 @@ def cmd_sync(a, s):
         sys.exit(1)
 
 
+def _result_table(s, name: str) -> None:
+    print((s.results_dir / f"{name}.md").read_text(encoding="utf-8"))
+
+
+def cmd_evaluate(a, s):
+    from kb.evaluation import studies as T
+
+    if a.uploads:
+        T.evaluate_uploads(s)
+        _result_table(s, "retrieval_uploads")
+        return
+    res = T.evaluate_current(_conn(s), s, save_baseline=a.save_baseline, check=a.check)
+    _result_table(s, "retrieval_current")
+    for r in res.get("regressions", []):
+        print(f"REGRESSION {r['metric']}: {r['now']:.3f}, was {r['saved']:.3f} (allowed drop {r['allowed_drop']})")
+    if res.get("regressions"):
+        sys.exit(1)
+
+
+def cmd_compare_chunking(a, s):
+    from kb.evaluation import studies as T
+
+    wanted = tuple(c.strip() for c in a.configs.split(",")) if a.configs else T.CHUNKINGS
+    T.compare_chunking(s, wanted, progress=lambda m: print(m, flush=True))
+    _result_table(s, "chunking_comparison")
+
+
+def cmd_compare_embeddings(a, s):
+    from kb.embeddings.specs import MODEL_SPECS
+    from kb.evaluation import studies as T
+
+    keys = [k.strip() for k in a.models.split(",") if k.strip()]
+    if bad := [k for k in keys if k not in MODEL_SPECS]:
+        raise SystemExit(f"unknown model key(s) {bad}; choose from {[*MODEL_SPECS]}")
+    T.compare_embeddings(s, keys)
+    _result_table(s, "embedding_comparison")
+
+
 def cmd_serve_api(a, s):
     from kb.service import build_server
 
@@ -397,6 +435,17 @@ def main(argv=None):
     sp.add_argument("--profile")
     sp.add_argument("--locked-config", default="benchmarks/locked_config.json")
     sp.set_defaults(fn=cmd_benchmark)
+    sp = sub.add_parser("evaluate", help="measure the accuracy of the current index on the dev questions (read-only)")
+    sp.add_argument("--uploads", action="store_true", help="instead: synthetic uploads in every file format")
+    sp.add_argument("--save-baseline", action="store_true", help="write benchmarks/retrieval_baseline.json")
+    sp.add_argument("--check", action="store_true", help="exit with 1 when accuracy fell below the saved baseline")
+    sp.set_defaults(fn=cmd_evaluate)
+    sp = sub.add_parser("compare-chunking", help="compare chunking strategies in memory")
+    sp.add_argument("--configs", help="comma list of config ids, baseline first; default: all strategies")
+    sp.set_defaults(fn=cmd_compare_chunking)
+    sp = sub.add_parser("compare-embeddings", help="compare embedding models with MiniLM in memory")
+    sp.add_argument("--models", default="bge-small", help="comma list of model keys")
+    sp.set_defaults(fn=cmd_compare_embeddings)
     sp = sub.add_parser("lock-config", help="write benchmarks/locked_config.json from dev results only")
     sp.add_argument("--out", default="benchmarks/locked_config.json")
     sp.set_defaults(fn=cmd_lock)

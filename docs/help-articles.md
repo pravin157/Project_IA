@@ -34,7 +34,9 @@ Editor submit ──► POST /api/admin/help-articles/proposals
 | Import script | `scripts/import-help-articles.mjs` |
 | Tests | `tests/help-articles/` (GitHub is always mocked) |
 
-The article ID is the Freshdesk `article_id` from frontmatter. URLs look like `/dashboard/help-articles/1060000154481`, and they stay the same when a title or folder changes.
+Any signed-in user can also add an article from a PDF (including scans), DOCX, CSV or Excel file at `/dashboard/help-articles/upload`. That goes through the local Python service, not GitHub: see [Uploading an article](knowledge-base.md#uploading-an-article). The three questions under the search bar (`FaqSection.tsx`) are a fixed list; each links to one article.
+
+The article ID is the Freshdesk `article_id` from frontmatter (`manual_…` for uploaded articles). URLs look like `/dashboard/help-articles/1060000154481`, and they stay the same when a title or folder changes.
 
 ---
 

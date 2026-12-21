@@ -1,21 +1,22 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { FolderOpen, PencilLine, SearchX, Sparkles } from 'lucide-react';
+import { FolderOpen, PencilLine, SearchX, Sparkles, Upload } from 'lucide-react';
 import type { ArticleCategory, ArticleFolder } from '@/types/help-articles';
 import { getHelpArticleActor } from '@/backend/help-articles/authorization';
 import { getHelpCorpus } from '@/backend/help-articles/content-repository';
 import { searchDocuments } from '@/backend/help-articles/search';
 import { semanticSearch } from '@/backend/help-articles/semantic-search';
-import { HELP_ARTICLES_BASE_PATH, articleHref } from '@/shared/help-articles/links';
+import { HELP_ARTICLES_BASE_PATH, UPLOAD_ARTICLE_PATH, articleHref } from '@/shared/help-articles/links';
 import { ArticleSearchBox } from '../components/ArticleSearchBox';
 import { CategoryNav } from '../components/CategoryNav';
+import { FaqSection } from '../components/FaqSection';
 import { ArticleList, SearchResultList } from '../components/ArticleList';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { StateMessage } from '../components/StateMessage';
 import { SemanticResultList } from '../components/SemanticResultList';
 import { SyncNowButton } from '../components/SyncNowButton';
-import { buttonSecondary, buttonSmall, cardClass, containerClass, pageClass } from '../components/ui';
+import { buttonPrimary, buttonSecondary, buttonSmall, cardClass, containerClass, pageClass } from '../components/ui';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -243,10 +244,16 @@ export default async function HelpArticlesIndexPage({ searchParams }: { searchPa
             </p>
           </div>
           {actor.canEdit && (
-            <Link href={`${HELP_ARTICLES_BASE_PATH}/manage`} className={buttonSecondary}>
-              <PencilLine className="h-4 w-4" aria-hidden />
-              Manage articles
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href={`${HELP_ARTICLES_BASE_PATH}/manage`} className={buttonSecondary}>
+                <PencilLine className="h-4 w-4" aria-hidden />
+                Manage articles
+              </Link>
+              <Link href={UPLOAD_ARTICLE_PATH} className={buttonPrimary}>
+                <Upload className="h-4 w-4" aria-hidden />
+                Upload article
+              </Link>
+            </div>
           )}
         </header>
 
@@ -256,7 +263,7 @@ export default async function HelpArticlesIndexPage({ searchParams }: { searchPa
           </div>
         )}
 
-        <div className={`${cardClass} mb-6 p-3 sm:p-4`}>
+        <div className={`${cardClass} mb-3 p-3 sm:p-4`}>
           <ArticleSearchBox
             initialQuery={query}
             basePath={HELP_ARTICLES_BASE_PATH}
@@ -264,6 +271,7 @@ export default async function HelpArticlesIndexPage({ searchParams }: { searchPa
             placeholder={scopeName ? `Ask or search in ${scopeName}` : 'Ask a question, e.g. how do I turn a lead into a client?'}
           />
         </div>
+        <FaqSection articleIds={corpus.articles} />
 
         <div className="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
           <details className={`${cardClass} p-3 lg:hidden`}>

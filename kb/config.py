@@ -95,6 +95,9 @@ class Settings:
     service_port: int = 8765
     freshdesk_portal: str = "https://intoaecorg.freshdesk.com"
     sync_archive_root: Path | None = None
+    # OCR for scanned PDF uploads (kb/uploads/ocr.py): auto, windows, tesseract or off
+    ocr_engine: str = "auto"
+    ocr_language: str = ""
 
     @property
     def db_name(self) -> str | None:
@@ -148,6 +151,8 @@ def load_settings(env_file: Path | None = ENV_FILE) -> Settings:
         service_port=int(get("KB_SERVICE_PORT", "8765") or 8765),
         freshdesk_portal=get("KB_FRESHDESK_PORTAL", "https://intoaecorg.freshdesk.com") or "https://intoaecorg.freshdesk.com",
         sync_archive_root=_resolve_dir(get("KB_SYNC_ARCHIVE_ROOT"), "storage/sync-archive"),
+        ocr_engine=(get("KB_OCR_ENGINE", "auto") or "auto").lower(),
+        ocr_language=get("KB_OCR_LANG", "") or "",
     )
 
 

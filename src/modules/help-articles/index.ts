@@ -4,3 +4,4 @@ export { default as HelpArticlesIndexPage } from './pages/HelpArticlesIndexPage'
 export { default as HelpArticleDetailPage, generateHelpArticleMetadata } from './pages/HelpArticleDetailPage';
 export { default as ManageArticlesPage } from './pages/ManageArticlesPage';
 export { default as ArticleEditorPage } from './pages/ArticleEditorPage';
+export { default as UploadArticlePage } from './pages/UploadArticlePage';

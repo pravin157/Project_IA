@@ -33,10 +33,11 @@ describe('approved corpus (content/help-articles)', () => {
     expect(corpus.categories.map((g) => g.name)).toEqual(['IntoAEC Help', "What's New in IntoAEC", 'General']);
   });
 
-  it('uses Freshdesk ids that match file names, and keeps duplicate titles distinct', () => {
+  it('uses ids that match file names, and keeps duplicate titles distinct', () => {
     for (const article of corpus.articles.values()) {
       expect(article.repoPath.endsWith(`-${article.id}.md`)).toBe(true);
-      expect(article.sourceUrl).toMatch(/^https:\/\/intoaecorg\.freshdesk\.com\//);
+      if (article.frontmatter.source === 'manual_upload') expect(article.id).toMatch(/^manual_[0-9a-f]{12}$/);
+      else expect(article.sourceUrl).toMatch(/^https:\/\/intoaecorg\.freshdesk\.com\//);
     }
     const titles = [...corpus.articles.values()].map((a) => a.title);
     expect(new Set(titles).size).toBeLessThan(titles.length); // duplicates exist (e.g. "Estimate")
@@ -60,7 +61,9 @@ describe('approved corpus (content/help-articles)', () => {
       // Count Markdown image markers independently, including screenshots wrapped in inline code.
       const sourceImages = [...article.body.matchAll(/!\[[^\]\r\n]*\]\(/g)];
       expect(outline.images, article.repoPath).toHaveLength(sourceImages.length);
-      expect(outline.images.every((img) => img.status === 'remote'), article.repoPath).toBe(true);
+      // Scraped articles use Freshdesk image URLs; uploaded ones keep their images next to the article.
+      const expected = article.frontmatter.source === 'manual_upload' ? 'local' : 'remote';
+      expect(outline.images.every((img) => img.status === expected), article.repoPath).toBe(true);
       for (const issue of outline.issues) {
         expect(issue.message, article.repoPath).toMatch(/^\d+ screenshot\(s\) are wrapped in inline code/);
       }

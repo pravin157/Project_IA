@@ -1,0 +1,428 @@
+{
+ "dataset": "uploads_v1",
+ "provenance": "Synthetic: the company, documents, names and prices are invented. Written by Claude (an LLM) on 2026-12-20 together with the queries. NOT human-reviewed.",
+ "documents": [
+  {
+   "id": "crane-inspection",
+   "title": "Daily Inspection of the Tower Crane",
+   "formats": ["pdf", "scan", "scan-poor"],
+   "body": [
+    ["p", "This procedure applies to every tower crane on a Harborline project. The crane operator completes the inspection before the first lift of each shift and records it in the crane log book."],
+    ["h", "Before switching on"],
+    [
+     "n",
+     ["Walk around the base and check the anchor bolts for rust or movement.", "Confirm that the counterweights are complete and that no block is cracked.", "Check that the access ladder and the cage are free of grease.", "Read the anemometer. Lifting stops when the wind is above 38 kilometres per hour."]
+    ],
+    ["h", "Function test without load"],
+    ["p", "Run the hoist, the trolley and the slewing motion through their full range at low speed. The overload limiter must stop the hoist at 110 percent of the rated load. Test the limiter once a week with the orange test weight kept at the north fence."],
+    ["h", "Hook and wire rope"],
+    ["p", "Replace the wire rope when more than ten broken wires are visible in a length of six rope diameters. The safety latch on the hook must close by itself. A hook opened by more than fifteen percent is scrapped."],
+    ["h", "When a defect is found"],
+    ["p", "Hang the red lockout tag on the main switch and inform the lifting supervisor on radio channel 7. Only the lifting supervisor can remove the tag. A crane that was locked out needs a new inspection before the next lift."],
+    ["h", "Inspection intervals"],
+    [
+     "t",
+     [
+      ["Part", "Interval", "Done by"],
+      ["Wire rope", "Daily", "Crane operator"],
+      ["Slewing ring bolts", "Monthly", "Crane technician"],
+      ["Overload limiter", "Weekly", "Lifting supervisor"],
+      ["Mast verticality", "Every 90 days", "Surveyor"]
+     ]
+    ],
+    ["p", "Completed check sheets are kept in the site office for three years."]
+   ],
+   "queries": [
+    {
+     "q": "At what wind speed must the tower crane stop lifting?",
+     "ev": "above 38 kilometres per hour"
+    },
+    {
+     "q": "how many broken wires before the crane wire rope has to be replaced",
+     "ev": "more than ten broken wires are visible"
+    },
+    {
+     "q": "who is allowed to take off the red lockout tag on a crane",
+     "ev": "Only the lifting supervisor can remove the tag"
+    },
+    {
+     "q": "How often is the mast verticality of the crane checked?",
+     "ev": "Mast verticality Every 90 days"
+    },
+    {
+     "q": "crane overload limiter trip value",
+     "ev": "stop the hoist at 110 percent"
+    },
+    {
+     "q": "where is the crane test weight stored",
+     "ev": "orange test weight kept at the north fence"
+    },
+    {
+     "q": "How long do we keep crane inspection check sheets?",
+     "ev": "kept in the site office for three years"
+    },
+    {
+     "q": "crane hook deformation limit",
+     "ev": "opened by more than fifteen percent is scrapped"
+    }
+   ]
+  },
+  {
+   "id": "winter-concreting",
+   "title": "Concreting in Cold Weather",
+   "formats": ["docx"],
+   "body": [
+    ["p", "Use this guide when the air temperature at the pour is expected to fall below 5 degrees Celsius within 48 hours. It covers the mix, the pour and the protection of fresh concrete."],
+    ["h", "Plan the pour"],
+    [
+     "n",
+     ["Order the mix with heated water and ask the plant for a delivery temperature of at least 15 degrees.", "Keep thermal blankets for the whole area ready before the first truck arrives.", "Remove ice and snow from the formwork with warm air. Never use salt."]
+    ],
+    ["h", "During the pour"],
+    ["p", "Measure the temperature of every truck at the chute and write it on the delivery ticket. Reject a load that is colder than 10 degrees. Do not add water to make the mix easier to place."],
+    ["h", "Protect and cure"],
+    ["p", "Cover the slab within 20 minutes after finishing. Keep the concrete above 5 degrees for the first 72 hours. Place two maturity sensors in each pour, one at the corner and one in the middle."],
+    ["h", "Striking the formwork"],
+    [
+     "t",
+     [
+      ["Element", "Minimum strength", "Usual time in winter"],
+      ["Wall formwork", "5 MPa", "3 days"],
+      ["Slab props", "20 MPa", "14 days"],
+      ["Column formwork", "8 MPa", "4 days"]
+     ]
+    ],
+    ["p", "The structural engineer approves every early removal in writing."]
+   ],
+   "queries": [
+    {
+     "q": "Below which delivery temperature do we reject a concrete truck?",
+     "ev": "Reject a load that is colder than 10 degrees"
+    },
+    {
+     "q": "how soon must a fresh slab be covered in winter",
+     "ev": "Cover the slab within 20 minutes after finishing"
+    },
+    {
+     "q": "where do the maturity sensors go",
+     "ev": "one at the corner and one in the middle"
+    },
+    {
+     "q": "What strength is needed before removing slab props?",
+     "ev": "Slab props 20 MPa 14 days"
+    },
+    {
+     "q": "can I use salt to melt ice on the formwork",
+     "ev": "Never use salt"
+    },
+    {
+     "q": "cold weather concreting temperature for the first three days",
+     "ev": "above 5 degrees for the first 72 hours"
+    },
+    {
+     "q": "who approves early removal of formwork",
+     "ev": "The structural engineer approves every early removal in writing"
+    }
+   ]
+  },
+  {
+   "id": "noise-notice",
+   "title": "Night Work and Noise Notice",
+   "formats": ["scan"],
+   "body": [
+    ["p", "Notice to all contractors working at Harborline Plaza. The city has approved limited night work from 11 January to 27 March."],
+    ["h", "Permitted hours"],
+    ["p", "Noisy work such as breaking, piling and cutting is allowed until 21:30 on weekdays. Between 22:00 and 06:00 only quiet interior work is allowed. No night work takes place before a public holiday."],
+    ["h", "Noise limits"],
+    [
+     "t",
+     [
+      ["Location", "Day limit", "Night limit"],
+      ["School boundary", "55 dB", "45 dB"],
+      ["Riverside flats", "60 dB", "50 dB"],
+      ["Market street", "70 dB", "58 dB"]
+     ]
+    ],
+    ["h", "Applying for a night permit"],
+    [
+     "n",
+     ["Send the request to the permit desk at least four working days in advance.", "Attach the list of machines and the name of the shift leader.", "Display the approved permit at Gate 2."]
+    ],
+    ["h", "Complaints"],
+    ["p", "Neighbours can call the hotline at extension 4417. The shift leader answers every complaint within 30 minutes and may stop the work. After three complaints in one week the permit is withdrawn."]
+   ],
+   "queries": [
+    {
+     "q": "until what time is noisy work allowed on weekdays",
+     "ev": "allowed until 21:30 on weekdays"
+    },
+    {
+     "q": "What is the night noise limit at the school boundary?",
+     "ev": "School boundary 55 dB 45 dB"
+    },
+    {
+     "q": "How far in advance do I request a night work permit?",
+     "ev": "at least four working days in advance"
+    },
+    {
+     "q": "noise complaint hotline extension",
+     "ev": "hotline at extension 4417"
+    },
+    {
+     "q": "what happens after three noise complaints in a week",
+     "ev": "After three complaints in one week the permit is withdrawn"
+    },
+    {
+     "q": "where must the night permit be displayed",
+     "ev": "Display the approved permit at Gate 2"
+    }
+   ]
+  },
+  {
+   "id": "equipment-register",
+   "title": "Site Equipment Register",
+   "formats": ["csv"],
+   "rows": [
+    ["Equipment ID", "Equipment", "Make", "Location", "Custodian", "Last service", "Next service", "Condition"],
+    ["EQ-001", "Total station", "Geomark", "Gate 3 Store", "Asha", "2026-06-05", "2027-12-05", "Good"],
+    ["EQ-002", "Plate compactor", "Tamko", "Podium Deck", "Asha", "2026-09-04", "2027-03-04", "Under inspection"],
+    ["EQ-003", "Welding set", "Arcon", "North Yard", "Gita", "2026-04-02", "2027-10-02", "Needs repair"],
+    ["EQ-004", "Scissor lift", "Hylift", "North Yard", "Gita", "2026-02-08", "2027-08-08", "Good"],
+    ["EQ-005", "Scaffold set", "Ringlok", "Basement B2", "Asha", "2026-10-04", "2027-04-04", "Under inspection"],
+    ["EQ-006", "Rebar bender", "Ferrox", "North Yard", "Dinesh", "2026-10-13", "2027-04-13", "Good"],
+    ["EQ-007", "Concrete mixer", "Ostro", "Basement B2", "Esther", "2026-09-28", "2027-03-28", "Needs repair"],
+    ["EQ-008", "Dewatering pump", "Aquaro", "North Yard", "Esther", "2026-03-18", "2027-09-18", "Under inspection"],
+    ["EQ-009", "Diesel generator", "Voltrix", "North Yard", "Dinesh", "2026-11-06", "2027-05-06", "Good"],
+    ["EQ-010", "Air compressor", "Pneuma", "Batching Area", "Bilal", "2026-02-18", "2027-08-18", "Under inspection"],
+    ["EQ-011", "Needle vibrator", "Tamko", "Basement B2", "Hari", "2026-01-20", "2027-07-20", "Under inspection"],
+    ["EQ-012", "Tower crane", "Ravel", "Podium Deck", "Hari", "2026-07-25", "2027-01-25", "Under inspection"],
+    ["EQ-013", "Total station", "Geomark", "Podium Deck", "Dinesh", "2026-08-12", "2027-02-12", "Good"],
+    ["EQ-014", "Plate compactor", "Tamko", "Block C Roof", "Esther", "2026-04-03", "2027-10-03", "Under inspection"],
+    ["EQ-015", "Welding set", "Arcon", "Batching Area", "Hari", "2026-08-11", "2027-02-11", "Good"],
+    ["EQ-016", "Scissor lift", "Hylift", "North Yard", "Gita", "2026-10-03", "2027-04-03", "Good"],
+    ["EQ-017", "Scaffold set", "Ringlok", "Gate 3 Store", "Gita", "2026-06-05", "2027-12-05", "Good"],
+    ["EQ-018", "Rebar bender", "Ferrox", "Block C Roof", "Farhan", "2026-11-03", "2027-05-03", "Good"],
+    ["EQ-019", "Concrete mixer", "Ostro", "Gate 3 Store", "Hari", "2026-06-20", "2027-12-20", "Good"],
+    ["EQ-020", "Dewatering pump", "Aquaro", "Gate 3 Store", "Bilal", "2026-02-09", "2027-08-09", "Good"],
+    ["EQ-021", "Diesel generator", "Voltrix", "Block C Roof", "Hari", "2026-05-21", "2027-11-21", "Good"],
+    ["EQ-022", "Air compressor", "Pneuma", "Podium Deck", "Asha", "2026-07-22", "2027-01-22", "Needs repair"],
+    ["EQ-023", "Needle vibrator", "Tamko", "Block C Roof", "Bilal", "2026-06-06", "2027-12-06", "Needs repair"],
+    ["EQ-024", "Tower crane", "Ravel", "Podium Deck", "Chitra", "2026-01-07", "2027-07-07", "Good"],
+    ["EQ-025", "Total station", "Geomark", "Gate 3 Store", "Bilal", "2026-07-13", "2027-01-13", "Good"],
+    ["EQ-026", "Plate compactor", "Tamko", "Block C Roof", "Esther", "2026-08-13", "2027-02-13", "Good"],
+    ["EQ-027", "Welding set", "Arcon", "Block C Roof", "Esther", "2026-07-28", "2027-01-28", "Needs repair"],
+    ["EQ-028", "Scissor lift", "Hylift", "Gate 3 Store", "Dinesh", "2026-06-22", "2027-12-22", "Good"],
+    ["EQ-029", "Scaffold set", "Ringlok", "Basement B2", "Dinesh", "2026-02-06", "2027-08-06", "Good"],
+    ["EQ-030", "Rebar bender", "Ferrox", "Block C Roof", "Chitra", "2026-01-16", "2027-07-16", "Good"],
+    ["EQ-031", "Concrete mixer", "Ostro", "Basement B2", "Gita", "2026-05-01", "2027-11-01", "Under inspection"],
+    ["EQ-032", "Dewatering pump", "Aquaro", "Block C Roof", "Farhan", "2026-06-20", "2027-12-20", "Good"],
+    ["EQ-033", "Diesel generator", "Voltrix", "Batching Area", "Asha", "2026-09-20", "2027-03-20", "Needs repair"],
+    ["EQ-034", "Air compressor", "Pneuma", "Block C Roof", "Gita", "2026-11-26", "2027-05-26", "Needs repair"],
+    ["EQ-035", "Needle vibrator", "Tamko", "North Yard", "Hari", "2026-07-13", "2027-01-13", "Needs repair"],
+    ["EQ-036", "Tower crane", "Ravel", "North Yard", "Dinesh", "2026-01-07", "2027-07-07", "Needs repair"],
+    ["EQ-037", "Total station", "Geomark", "Podium Deck", "Asha", "2026-03-04", "2027-09-04", "Good"],
+    ["EQ-038", "Plate compactor", "Tamko", "Basement B2", "Bilal", "2026-01-19", "2027-07-19", "Good"],
+    ["EQ-039", "Welding set", "Arcon", "North Yard", "Dinesh", "2026-10-01", "2027-04-01", "Under inspection"],
+    ["EQ-040", "Scissor lift", "Hylift", "Batching Area", "Esther", "2026-07-05", "2027-01-05", "Good"],
+    ["EQ-041", "Scaffold set", "Ringlok", "Gate 3 Store", "Bilal", "2026-10-12", "2027-04-12", "Good"],
+    ["EQ-042", "Rebar bender", "Ferrox", "Gate 3 Store", "Hari", "2026-08-15", "2027-02-15", "Good"],
+    ["EQ-043", "Concrete mixer", "Ostro", "North Yard", "Farhan", "2026-02-05", "2027-08-05", "Good"],
+    ["EQ-044", "Dewatering pump", "Aquaro", "Batching Area", "Chitra", "2026-08-27", "2027-02-27", "Under inspection"],
+    ["EQ-045", "Diesel generator", "Voltrix", "Block C Roof", "Farhan", "2026-01-07", "2027-07-07", "Good"],
+    ["EQ-046", "Air compressor", "Pneuma", "Block C Roof", "Esther", "2026-09-01", "2027-03-01", "Good"],
+    ["EQ-047", "Needle vibrator", "Tamko", "Podium Deck", "Chitra", "2026-05-17", "2027-11-17", "Good"],
+    ["EQ-048", "Tower crane", "Ravel", "Block C Roof", "Farhan", "2026-04-18", "2027-10-18", "Good"],
+    ["EQ-049", "Total station", "Geomark", "Basement B2", "Dinesh", "2026-10-26", "2027-04-26", "Needs repair"],
+    ["EQ-050", "Plate compactor", "Tamko", "Block C Roof", "Hari", "2026-04-07", "2027-10-07", "Good"],
+    ["EQ-051", "Welding set", "Arcon", "Podium Deck", "Hari", "2026-01-01", "2027-07-01", "Good"],
+    ["EQ-052", "Scissor lift", "Hylift", "Block C Roof", "Farhan", "2026-04-23", "2027-10-23", "Needs repair"],
+    ["EQ-053", "Scaffold set", "Ringlok", "North Yard", "Dinesh", "2026-06-12", "2027-12-12", "Good"],
+    ["EQ-054", "Rebar bender", "Ferrox", "Basement B2", "Farhan", "2026-04-16", "2027-10-16", "Good"],
+    ["EQ-055", "Concrete mixer", "Ostro", "Block C Roof", "Asha", "2026-08-20", "2027-02-20", "Needs repair"],
+    ["EQ-056", "Dewatering pump", "Aquaro", "Batching Area", "Bilal", "2026-11-12", "2027-05-12", "Good"],
+    ["EQ-057", "Diesel generator", "Voltrix", "Batching Area", "Dinesh", "2026-07-26", "2027-01-26", "Needs repair"],
+    ["EQ-058", "Air compressor", "Pneuma", "Batching Area", "Farhan", "2026-03-14", "2027-09-14", "Good"],
+    ["EQ-059", "Needle vibrator", "Tamko", "Gate 3 Store", "Bilal", "2026-07-15", "2027-01-15", "Good"],
+    ["EQ-060", "Tower crane", "Ravel", "North Yard", "Chitra", "2026-03-05", "2027-09-05", "Under inspection"],
+    ["EQ-061", "Total station", "Geomark", "Batching Area", "Chitra", "2026-08-26", "2027-02-26", "Under inspection"],
+    ["EQ-062", "Plate compactor", "Tamko", "Batching Area", "Farhan", "2026-10-16", "2027-04-16", "Good"],
+    ["EQ-063", "Welding set", "Arcon", "Basement B2", "Asha", "2026-09-18", "2027-03-18", "Good"],
+    ["EQ-064", "Scissor lift", "Hylift", "Block C Roof", "Chitra", "2026-11-04", "2027-05-04", "Needs repair"],
+    ["EQ-065", "Scaffold set", "Ringlok", "Basement B2", "Asha", "2026-04-27", "2027-10-27", "Good"],
+    ["EQ-066", "Rebar bender", "Ferrox", "Block C Roof", "Dinesh", "2026-04-10", "2027-10-10", "Under inspection"],
+    ["EQ-067", "Concrete mixer", "Ostro", "Block C Roof", "Gita", "2026-06-09", "2027-12-09", "Good"],
+    ["EQ-068", "Dewatering pump", "Aquaro", "Podium Deck", "Hari", "2026-01-24", "2027-07-24", "Under inspection"],
+    ["EQ-069", "Diesel generator", "Voltrix", "Block C Roof", "Chitra", "2026-09-14", "2027-03-14", "Under inspection"],
+    ["EQ-070", "Air compressor", "Pneuma", "Block C Roof", "Asha", "2026-03-17", "2027-09-17", "Needs repair"],
+    ["EQ-071", "Needle vibrator", "Tamko", "North Yard", "Chitra", "2026-03-20", "2027-09-20", "Good"],
+    ["EQ-072", "Tower crane", "Ravel", "Block C Roof", "Bilal", "2026-03-16", "2027-09-16", "Under inspection"],
+    ["EQ-073", "Total station", "Geomark", "Batching Area", "Hari", "2026-01-11", "2027-07-11", "Good"],
+    ["EQ-074", "Plate compactor", "Tamko", "Basement B2", "Dinesh", "2026-09-02", "2027-03-02", "Good"],
+    ["EQ-075", "Welding set", "Arcon", "North Yard", "Hari", "2026-01-25", "2027-07-25", "Under inspection"],
+    ["EQ-076", "Scissor lift", "Hylift", "North Yard", "Hari", "2026-01-25", "2027-07-25", "Good"],
+    ["EQ-077", "Scaffold set", "Ringlok", "Block C Roof", "Dinesh", "2026-10-17", "2027-04-17", "Good"],
+    ["EQ-078", "Rebar bender", "Ferrox", "Block C Roof", "Hari", "2026-08-17", "2027-02-17", "Under inspection"],
+    ["EQ-079", "Concrete mixer", "Ostro", "Block C Roof", "Esther", "2026-04-23", "2027-10-23", "Under inspection"],
+    ["EQ-080", "Dewatering pump", "Aquaro", "Gate 3 Store", "Chitra", "2026-04-27", "2027-10-27", "Needs repair"],
+    ["EQ-081", "Diesel generator", "Voltrix", "Gate 3 Store", "Farhan", "2026-02-13", "2027-08-13", "Good"],
+    ["EQ-082", "Air compressor", "Pneuma", "Gate 3 Store", "Bilal", "2026-11-08", "2027-05-08", "Good"],
+    ["EQ-083", "Needle vibrator", "Tamko", "North Yard", "Chitra", "2026-11-10", "2027-05-10", "Good"],
+    ["EQ-084", "Tower crane", "Ravel", "Basement B2", "Hari", "2026-03-09", "2027-09-09", "Good"],
+    ["EQ-085", "Total station", "Geomark", "Gate 3 Store", "Chitra", "2026-02-13", "2027-08-13", "Good"],
+    ["EQ-086", "Plate compactor", "Tamko", "Gate 3 Store", "Gita", "2026-03-23", "2027-09-23", "Good"],
+    ["EQ-087", "Welding set", "Arcon", "Podium Deck", "Farhan", "2026-07-07", "2027-01-07", "Good"],
+    ["EQ-088", "Scissor lift", "Hylift", "Podium Deck", "Hari", "2026-06-01", "2027-12-01", "Needs repair"],
+    ["EQ-089", "Scaffold set", "Ringlok", "Podium Deck", "Esther", "2026-01-13", "2027-07-13", "Under inspection"],
+    ["EQ-090", "Rebar bender", "Ferrox", "Basement B2", "Bilal", "2026-02-04", "2027-08-04", "Good"],
+    ["EQ-091", "Concrete mixer", "Ostro", "North Yard", "Chitra", "2026-05-09", "2027-11-09", "Good"],
+    ["EQ-092", "Dewatering pump", "Aquaro", "Gate 3 Store", "Esther", "2026-03-27", "2027-09-27", "Needs repair"],
+    ["EQ-093", "Diesel generator", "Voltrix", "Block C Roof", "Hari", "2026-03-18", "2027-09-18", "Good"],
+    ["EQ-094", "Air compressor", "Pneuma", "North Yard", "Chitra", "2026-02-09", "2027-08-09", "Needs repair"],
+    ["EQ-095", "Needle vibrator", "Tamko", "North Yard", "Bilal", "2026-02-09", "2027-08-09", "Good"],
+    ["EQ-096", "Tower crane", "Ravel", "Basement B2", "Bilal", "2026-02-20", "2027-08-20", "Good"],
+    ["EQ-097", "Total station", "Geomark", "North Yard", "Farhan", "2026-02-15", "2027-08-15", "Under inspection"],
+    ["EQ-098", "Plate compactor", "Tamko", "Block C Roof", "Chitra", "2026-07-09", "2027-01-09", "Good"],
+    ["EQ-099", "Welding set", "Arcon", "Basement B2", "Bilal", "2026-09-23", "2027-03-23", "Good"],
+    ["EQ-100", "Scissor lift", "Hylift", "Basement B2", "Dinesh", "2026-05-02", "2027-11-02", "Good"],
+    ["EQ-101", "Scaffold set", "Ringlok", "Block C Roof", "Dinesh", "2026-11-10", "2027-05-10", "Good"],
+    ["EQ-102", "Rebar bender", "Ferrox", "Batching Area", "Chitra", "2026-08-17", "2027-02-17", "Good"],
+    ["EQ-103", "Concrete mixer", "Ostro", "North Yard", "Esther", "2026-06-26", "2027-12-26", "Good"],
+    ["EQ-104", "Dewatering pump", "Aquaro", "Batching Area", "Dinesh", "2026-01-01", "2027-07-01", "Under inspection"],
+    ["EQ-105", "Diesel generator", "Voltrix", "Gate 3 Store", "Bilal", "2026-08-08", "2027-02-08", "Needs repair"],
+    ["EQ-106", "Air compressor", "Pneuma", "Block C Roof", "Gita", "2026-11-16", "2027-05-16", "Under inspection"],
+    ["EQ-107", "Needle vibrator", "Tamko", "Basement B2", "Dinesh", "2026-05-23", "2027-11-23", "Good"],
+    ["EQ-108", "Tower crane", "Ravel", "Batching Area", "Chitra", "2026-04-27", "2027-10-27", "Needs repair"],
+    ["EQ-109", "Total station", "Geomark", "Basement B2", "Asha", "2026-06-02", "2027-12-02", "Good"],
+    ["EQ-110", "Plate compactor", "Tamko", "Podium Deck", "Gita", "2026-11-24", "2027-05-24", "Good"],
+    ["EQ-111", "Welding set", "Arcon", "Batching Area", "Gita", "2026-01-03", "2027-07-03", "Under inspection"],
+    ["EQ-112", "Scissor lift", "Hylift", "Block C Roof", "Dinesh", "2026-11-10", "2027-05-10", "Good"],
+    ["EQ-113", "Scaffold set", "Ringlok", "Basement B2", "Chitra", "2026-01-15", "2027-07-15", "Good"],
+    ["EQ-114", "Rebar bender", "Ferrox", "Podium Deck", "Farhan", "2026-08-01", "2027-02-01", "Good"],
+    ["EQ-115", "Concrete mixer", "Ostro", "Basement B2", "Asha", "2026-09-11", "2027-03-11", "Good"],
+    ["EQ-116", "Dewatering pump", "Aquaro", "Basement B2", "Asha", "2026-04-12", "2027-10-12", "Good"],
+    ["EQ-117", "Diesel generator", "Voltrix", "Gate 3 Store", "Esther", "2026-07-03", "2027-01-03", "Under inspection"],
+    ["EQ-118", "Air compressor", "Pneuma", "Basement B2", "Asha", "2026-11-07", "2027-05-07", "Good"],
+    ["EQ-119", "Needle vibrator", "Tamko", "North Yard", "Chitra", "2026-05-27", "2027-11-27", "Needs repair"],
+    ["EQ-120", "Tower crane", "Ravel", "Gate 3 Store", "Asha", "2026-10-02", "2027-04-02", "Good"]
+   ],
+   "queries": [
+    {
+     "q": "When is the next service of equipment EQ-008?",
+     "ev": "EQ-008 Dewatering pump Aquaro North Yard Esther 2026-03-18 2027-09-18 Under inspection"
+    },
+    {
+     "q": "who is the custodian of EQ-023",
+     "ev": "EQ-023 Needle vibrator Tamko Block C Roof Bilal 2026-06-06 2027-12-06 Needs repair"
+    },
+    {
+     "q": "location of EQ-041",
+     "ev": "EQ-041 Scaffold set Ringlok Gate 3 Store Bilal 2026-10-12 2027-04-12 Good"
+    },
+    {
+     "q": "EQ-057 condition",
+     "ev": "EQ-057 Diesel generator Voltrix Batching Area Dinesh 2026-07-26 2027-01-26 Needs repair"
+    },
+    {
+     "q": "Which make is the equipment with ID EQ-076?",
+     "ev": "EQ-076 Scissor lift Hylift North Yard Hari 2026-01-25 2027-07-25 Good"
+    },
+    {
+     "q": "last service date for EQ-099",
+     "ev": "EQ-099 Welding set Arcon Basement B2 Bilal 2026-09-23 2027-03-23 Good"
+    },
+    {
+     "q": "where is EQ-115 kept",
+     "ev": "EQ-115 Concrete mixer Ostro Basement B2 Asha 2026-09-11 2027-03-11 Good"
+    },
+    {
+     "q": "Which list shows the custodian and next service date of site equipment?",
+     "ev": "Equipment ID Equipment Make Location Custodian Last service Next service Condition"
+    }
+   ]
+  },
+  {
+   "id": "rate-card",
+   "title": "Approved Material Rates",
+   "formats": ["xlsx"],
+   "sheets": [
+    {
+     "name": "Concrete",
+     "rows": [
+      ["Category", "Material", "Grade", "Unit", "Rate (INR)", "GST", "Valid until"],
+      ["Cement", "OPC cement", "53 grade", "bag", 412, 0.28, "2027-03-31"],
+      ["", "PPC cement", "Fly ash based", "bag", 378, 0.28, "2027-03-31"],
+      ["", "White cement", "Type 1", "kg", 31, 0.28, "2027-03-31"],
+      ["Aggregate", "Coarse aggregate", "20 mm", "cubic metre", 1480, 0.05, "2027-03-31"],
+      ["", "Coarse aggregate", "10 mm", "cubic metre", 1545, 0.05, "2027-03-31"],
+      ["", "Manufactured sand", "Zone II", "cubic metre", 1720, 0.05, "2027-03-31"],
+      ["Ready mix", "Ready mix concrete", "M25", "cubic metre", 5650, 0.18, "2027-03-31"],
+      ["", "Ready mix concrete", "M30", "cubic metre", 6020, 0.18, "2027-03-31"],
+      ["", "Ready mix concrete", "M40 pumpable", "cubic metre", 6890, 0.18, "2027-03-31"],
+      ["", "Screed mix", "C20", "cubic metre", 5210, 0.18, "2027-03-31"]
+     ]
+    },
+    {
+     "name": "Steel",
+     "rows": [
+      ["Category", "Material", "Grade", "Unit", "Rate (INR)", "GST", "Valid until"],
+      ["Reinforcement", "TMT bar", "Fe 500D 8 mm", "tonne", 63800, 0.18, "2027-01-15"],
+      ["", "TMT bar", "Fe 500D 12 mm", "tonne", 62400, 0.18, "2027-01-15"],
+      ["", "TMT bar", "Fe 500D 20 mm", "tonne", 61950, 0.18, "2027-01-15"],
+      ["", "Binding wire", "18 gauge", "kg", 82, 0.18, "2027-01-15"],
+      ["Structural", "ISMB beam", "E250 ISMB 300", "tonne", 71200, 0.18, "2027-01-15"],
+      ["", "Angle section", "E250 50x50x6", "tonne", 69900, 0.18, "2027-01-15"],
+      ["", "Chequered plate", "E250 6 mm", "tonne", 74100, 0.18, "2027-01-15"]
+     ]
+    },
+    {
+     "name": "Electrical",
+     "rows": [
+      ["Category", "Material", "Grade", "Unit", "Rate (INR)", "GST", "Valid until"],
+      ["Cables", "Copper armoured cable", "4 core 16 sq mm", "metre", 742, 0.18, "2026-12-31"],
+      ["", "Flexible wire", "2.5 sq mm FR", "metre", 39, 0.18, "2026-12-31"],
+      ["", "Cat 6 cable", "UTP", "metre", 27, 0.18, "2026-12-31"],
+      ["Switchgear", "MCB", "C32 double pole", "piece", 640, 0.18, "2026-12-31"],
+      ["", "RCCB", "40 A 30 mA", "piece", 2380, 0.18, "2026-12-31"],
+      ["", "Distribution board", "8 way TPN", "piece", 4950, 0.18, "2026-12-31"],
+      ["Lighting", "LED flood light", "200 W IP65", "piece", 3150, 0.12, "2026-12-31"],
+      ["", "Emergency exit light", "3 hour backup", "piece", 1890, 0.12, "2026-12-31"]
+     ]
+    }
+   ],
+   "queries": [
+    {
+     "q": "What is the approved rate for M30 ready mix concrete?",
+     "ev": "Ready mix concrete M30 cubic metre 6020"
+    },
+    {
+     "q": "price of 12 mm TMT bar per tonne",
+     "ev": "TMT bar Fe 500D 12 mm tonne 62400"
+    },
+    {
+     "q": "GST on LED flood lights",
+     "ev": "LED flood light 200 W IP65 piece 3150 12"
+    },
+    {
+     "q": "RCCB 40 A 30 mA rate",
+     "ev": "RCCB 40 A 30 mA piece 2380"
+    },
+    {
+     "q": "until when are the steel rates valid",
+     "ev": "tonne 63800 18 2027 01 15"
+    },
+    {
+     "q": "rate of manufactured sand zone II",
+     "ev": "Manufactured sand Zone II cubic metre 1720"
+    },
+    {
+     "q": "How much does an emergency exit light cost?",
+     "ev": "Emergency exit light 3 hour backup piece 1890"
+    },
+    {
+     "q": "which material category does binding wire belong to",
+     "ev": "Reinforcement Binding wire 18 gauge"
+    }
+   ]
+  }
+ ]
+}

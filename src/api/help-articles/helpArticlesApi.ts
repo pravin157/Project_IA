@@ -7,7 +7,7 @@ const BASE = '/api/admin/help-articles';
 export type ApiResult<T> = { ok: true; status: number; data: T } | { ok: false; status: number; error: ProposalError };
 
 /** Fetch that refreshes the 15-minute access token once on 401 (existing auth flow). */
-async function fetchWithRefresh(input: string, init?: RequestInit): Promise<Response> {
+export async function fetchWithRefresh(input: string, init?: RequestInit): Promise<Response> {
   const response = await fetch(input, { credentials: 'same-origin', cache: 'no-store', ...init });
   if (response.status !== 401) return response;
   const refreshed = await fetch('/api/auth/refresh', { method: 'POST', credentials: 'same-origin' }).catch(() => null);

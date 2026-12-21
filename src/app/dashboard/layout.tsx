@@ -188,7 +188,12 @@ export default function DashboardLayout({
       `}>
         {/* Sidebar Header */}
         <div className="h-16 shrink-0 flex items-center px-6 border-b border-slate-100 bg-white">
-          <div className="flex items-center gap-3">
+          <Link
+            href="/dashboard"
+            aria-label="IntoAEC Admin Portal home"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1976D2]/40 focus-visible:ring-offset-2"
+          >
             <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#1976D2] text-white shadow-md shadow-[#1976D2]/25">
               <LayoutGrid className="w-5 h-5" />
             </div>
@@ -196,7 +201,7 @@ export default function DashboardLayout({
               <h1 className="text-sm font-extrabold tracking-tight text-slate-900 leading-none">IntoAEC Admin</h1>
               <p className="text-[10px] text-[#1976D2] font-bold uppercase tracking-widest mt-1">Portal</p>
             </div>
-          </div>
+          </Link>
           <button
             className="ml-auto md:hidden p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
             onClick={() => setIsMobileMenuOpen(false)}
@@ -299,12 +304,16 @@ export default function DashboardLayout({
       <div className="flex-1 flex flex-col min-w-0 bg-slate-50">
         {/* Mobile Header */}
         <header className="md:hidden shrink-0 h-16 flex items-center justify-between px-4 border-b border-slate-200 bg-white shadow-sm relative z-30">
-          <div className="flex items-center gap-2">
+          <Link
+            href="/dashboard"
+            aria-label="Admin Portal home"
+            className="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1976D2]/40 focus-visible:ring-offset-2"
+          >
             <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#1976D2] text-white">
               <LayoutGrid className="w-4 h-4 text-white" />
             </div>
             <h1 className="text-sm font-extrabold tracking-tight text-slate-900">Admin Portal</h1>
-          </div>
+          </Link>
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"

@@ -155,6 +155,61 @@ These features require a local or self-hosted deployment. Next.js and the Python
 over loopback, and sync needs a writable checkout. Vercel's read-only application filesystem and lack
 of a local Python service leave keyword search available there.
 
+## Uploading an article
+
+Any signed-in user can open `/dashboard/help-articles/upload` (the **Upload article** button on Help
+Articles and Manage Articles) to turn a PDF, DOCX, CSV or Excel file (`.xlsx`, `.xlsm`) into an article.
+It needs the three processes above and an active search profile. Nothing is sent to Freshdesk.
+
+1. The portal sends the file (up to 25 MB, PDFs up to 300 pages) to the Python service, which reads
+   it on this computer in a separate process (`kb/uploads/`). No file is sent to an outside service.
+2. The result is held as a draft in `storage/uploads/` for up to 24 hours and shown as a preview. The
+   user sets the title and picks a folder, or names a new one inside an existing section.
+3. **Publish article** writes `<title>-manual_<id>.md` and its images (`images/manual_<id>/`) to that
+   folder, then runs the same ingestion as a sync for that article only. If indexing fails, the files
+   (and a folder created for them) are removed again.
+
+Uploads are rejected when the document has no readable text, is damaged or password protected, or has
+the same file or text as an existing article. Very similar articles only
+produce a warning.
+
+Articles with a `manual_` ID and `source: manual_upload` belong to the portal. Sync never updates,
+moves or archives them. To remove one, open it and choose **Delete article**. It disappears from the
+portal and search, its files move to `storage/sync-archive/<timestamp>-<id>/removed/`, and a folder
+left empty is removed. Freshdesk articles cannot be deleted this way.
+
+Published files are ordinary content files in this checkout. Commit them to Git to keep them and to
+make them available in other deployments.
+
+PDFs store positioned text, not structure, so headings, lists, tables and columns are inferred. Check
+the preview; DOCX gives the more reliable result. Vector drawings, EMF/WMF pictures and footnotes are
+left out.
+
+### Scanned PDFs
+
+Pages without selectable text are read with OCR on this computer, up to 100 scanned pages per file.
+The preview shows a warning and the page image is kept below the text, because OCR can misread names
+and numbers. Two settings in `.env.kb` control it:
+
+| Setting | Values |
+| --- | --- |
+| `KB_OCR_ENGINE` | `auto` (default: Tesseract if it is on the PATH, otherwise the OCR built into Windows), `windows`, `tesseract` or `off` |
+| `KB_OCR_LANG` | Empty for the default, or for example `en-US` (Windows) or `eng` (Tesseract). The language must be installed. |
+
+Windows OCR needs no installation but exists only on Windows. **A Linux server needs Tesseract.** The
+Tesseract path has only been tested with a stand-in program, because Tesseract is not installed on
+the development machine. Without an engine, scans are refused with a clear message.
+
+### Spreadsheets
+
+Each visible sheet becomes a heading with tables, up to 5,000 rows and 60 columns per file. Hidden
+sheets, rows and columns are left out with a warning. Formulas show the result saved in the file, and
+macros never run. Long tables get a heading that names the columns, so every search chunk keeps them.
+The old `.xls` format and `.xlsb` are refused: save the file as `.xlsx` first.
+
+Smart search is weak at exact codes inside large tables, such as `EQ-057`. Use **Exact keyword search**
+for those (see [section 9](#9-retrieval-evaluation)).
+
 ## 4. Data model (PostgreSQL `intoaec_kb`)
 
 | Table | Purpose |
@@ -266,7 +321,70 @@ SELECT status, count(*) FROM article_image_refs GROUP BY 1;
   End-to-end proof is the real ingestion, the `realdb`/`model` tests and the benchmark against
   the real database.
 
-## 9. GitHub proposal workflow
+## 9. Retrieval evaluation
+
+> All questions and relevance labels are synthetic. They were written by an LLM and are **not
+> human-reviewed**. Use the scores to compare options, not as proof of real-world accuracy.
+
+```powershell
+.venv\Scripts\python -m kb.cli evaluate                        # live index, read-only
+.venv\Scripts\python -m kb.cli evaluate --check                # exit code 1 if accuracy fell below the baseline
+.venv\Scripts\python -m kb.cli evaluate --save-baseline        # accept the current scores as the baseline
+.venv\Scripts\python -m kb.cli evaluate --uploads              # synthetic uploads in every file format
+.venv\Scripts\python -m kb.cli compare-chunking                # ten chunking configurations
+.venv\Scripts\python -m kb.cli compare-embeddings              # MiniLM against BGE-small
+```
+
+The commands never change the index. The comparisons run in memory and give the same ranking as exact
+pgvector search. Reports go to `results/`. Questions come from the dev split of `benchmarks/eval_v1`
+and from `benchmarks/uploads_v1`; the test split is not used.
+
+### Results of 2026-12-20
+
+| Question set | n | nDCG@10 | Hit@1 | Hit@5 | Answer passage in top 5 |
+| --- | --- | --- | --- | --- | --- |
+| Help articles, deployed smart search | 78 | 0.916 | 0.859 | 0.987 | 0.731 |
+| Uploaded documents, all formats | 53 | 0.920 | 0.868 | 0.943 | 0.849 |
+| CSV equipment register only | 8 | 0.640 | 0.375 | 0.750 | 0.125 |
+
+- **Right article, not always the right passage.** The right article is nearly always in the top five,
+  but the first passage holds the answer in only 36 % of cases.
+- **Misspelt questions** are weaker (nDCG@10 0.688).
+- **Exact codes in tables** are the weakest case. In a spot check, smart search missed `EQ-057`, while
+  keyword and hybrid search both returned the right article first.
+- The scans were also used while building the OCR step, so their scores are optimistic.
+
+### Chunking
+
+Configurations are named `<strategy>-t<target tokens>-o<overlap>`.
+
+| Strategy | How it splits | nDCG@10 | Answer passage in top 5 | Full answer in first 1,000 tokens |
+| --- | --- | --- | --- | --- |
+| `hc-v1-t192-o32` (in use) | Headings, then blocks | 0.915 | 0.731 | 0.846 |
+| `section-v1-t192-o0` | One chunk per section | 0.908 | 0.731 | 0.872 |
+| `para-v1-t192-o32` | Paragraphs, across headings | 0.905 | 0.885 * | 0.885 |
+| `fixed-v1-t192-o32` | Fixed token windows | 0.922 | 0.897 * | 0.897 |
+| `sentence-v1-t64-o16` | Small groups of sentences | 0.886 * | 0.603 * | 0.846 |
+| `semantic-v1-t192-o0` | Where the topic changes | 0.903 | 0.641 | 0.769 |
+
+\* The 95 % interval of the difference from the first row excludes zero. The full table, with the
+other sizes, is in [results/chunking_comparison.md](../results/chunking_comparison.md).
+
+`para` and `fixed` gain on "top 5" mostly because their chunks are longer. For the same amount of text
+read (last column), no strategy differs significantly from the current one. **There is no measured
+reason to change it now.** Compare `para` and `fixed` again if a later step passes the top passages to
+a language model.
+
+### Embedding models
+
+| Model | Dimensions | nDCG@10 | Answer passage in top 5 |
+| --- | --- | --- | --- |
+| MiniLM (in use) | 384 | 0.917 | 0.731 |
+| BGE-small | 384 | 0.904 | 0.769 |
+
+The difference between the two models is not significant.
+
+## 10. GitHub proposal workflow
 
 1. An editor's change is reviewed in a GitHub PR (Part 1). After the merge, the merged commit's
    `content/help-articles` is the approved snapshot.

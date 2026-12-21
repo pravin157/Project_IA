@@ -173,6 +173,7 @@ export async function readContentDirectory(rootAbs: string): Promise<{ files: So
   const files: SourceFile[] = [];
   const assets: string[] = [];
   const issues: ContentIssue[] = [];
+  const reads: Promise<void>[] = [];
 
   async function walk(dirAbs: string, rel: string[]): Promise<void> {
     const entries = await fs.readdir(dirAbs, { withFileTypes: true });
@@ -186,7 +187,8 @@ export async function readContentDirectory(rootAbs: string): Promise<{ files: So
       const abs = path.join(dirAbs, entry.name);
       if (entry.isDirectory()) await walk(abs, [...rel, entry.name]);
       else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
-        files.push({ relativePath: relPath, raw: await fs.readFile(abs, 'utf8') });
+        // Read in parallel: from a synced folder (OneDrive) one file at a time is slow. buildCorpus sorts them.
+        reads.push(fs.readFile(abs, 'utf8').then((raw) => void files.push({ relativePath: relPath, raw })));
       } else if (entry.isFile() && IMAGE_FILE.test(entry.name)) {
         assets.push(relPath);
       }
@@ -194,7 +196,33 @@ export async function readContentDirectory(rootAbs: string): Promise<{ files: So
   }
 
   await walk(rootAbs, []);
+  await Promise.all(reads);
   return { files, assets, issues };
+}
+
+/** Names, sizes and modification times of the Markdown and image files: changes when any of them changes. */
+export async function contentSignature(rootAbs: string): Promise<string> {
+  const parts: string[] = [];
+
+  async function walk(dirAbs: string, rel: string): Promise<void> {
+    const entries = await fs.readdir(dirAbs, { withFileTypes: true });
+    await Promise.all(
+      entries.map(async (entry) => {
+        if (entry.name.startsWith('.')) return;
+        const relPath = rel ? `${rel}/${entry.name}` : entry.name;
+        const abs = path.join(dirAbs, entry.name);
+        if (entry.isSymbolicLink()) parts.push(`link ${relPath}`);
+        else if (entry.isDirectory()) await walk(abs, relPath);
+        else if (entry.isFile() && (entry.name.toLowerCase().endsWith('.md') || IMAGE_FILE.test(entry.name))) {
+          const stat = await fs.stat(abs);
+          parts.push(`${relPath}|${stat.size}|${stat.mtimeMs}`);
+        }
+      }),
+    );
+  }
+
+  await walk(rootAbs, '');
+  return parts.sort().join('\n');
 }
 
 export function contentRootAbsolute(contentRoot: string): string {
@@ -203,29 +231,70 @@ export function contentRootAbsolute(contentRoot: string): string {
   return path.join(/* turbopackIgnore: true */ process.cwd(), ...contentRoot.split('/'));
 }
 
-let corpusPromise: Promise<HelpCorpus> | null = null;
-let corpusLoadedAt = 0;
-const DEV_RELOAD_MS = 3000;
-
-/** Cached corpus. In development it is rebuilt every few seconds so edits show up. */
-export function getHelpCorpus(): Promise<HelpCorpus> {
-  const isDev = process.env.NODE_ENV === 'development';
-  if (!corpusPromise || (isDev && Date.now() - corpusLoadedAt > DEV_RELOAD_MS)) {
-    const { contentRoot } = getHelpArticlesConfig();
-    corpusLoadedAt = Date.now();
-    corpusPromise = readContentDirectory(contentRootAbsolute(contentRoot))
-      .then(({ files, assets, issues }) => buildCorpus(files, assets, contentRoot, issues))
-      .catch((error: unknown) => {
-        corpusPromise = null;
-        throw error;
-      });
-  }
-  return corpusPromise;
+interface CorpusCache {
+  promise: Promise<HelpCorpus> | null;
+  /** Development only: the content signature the cached corpus was read for, and the latest check. */
+  signature: string | null;
+  check: Promise<string | null> | null;
+  checkedAt: number;
 }
 
-/** Drop the cached corpus so the next request re-reads the content folder (after a Freshdesk sync). */
+/**
+ * Kept on globalThis: a production build gives pages and route handlers their own copy of this
+ * module, so a module variable cleared by the sync or upload route would stay stale for the pages.
+ */
+const corpusCache = ((globalThis as { __helpCorpusCache?: CorpusCache }).__helpCorpusCache ??= {
+  promise: null,
+  signature: null,
+  check: null,
+  checkedAt: 0,
+});
+const DEV_CHECK_MS = 1000;
+
+function loadCorpus(signature: string | null): Promise<HelpCorpus> {
+  const { contentRoot } = getHelpArticlesConfig();
+  // Set before reading, so requests that arrive meanwhile wait for this read instead of starting another.
+  corpusCache.signature = signature;
+  const promise: Promise<HelpCorpus> = readContentDirectory(contentRootAbsolute(contentRoot))
+    .then(({ files, assets, issues }) => buildCorpus(files, assets, contentRoot, issues))
+    .catch((error: unknown) => {
+      if (corpusCache.promise === promise) {
+        corpusCache.promise = null;
+        corpusCache.signature = null;
+      }
+      throw error;
+    });
+  corpusCache.promise = promise;
+  return promise;
+}
+
+/**
+ * In development, articles edited on disk show up without a restart: the folder is re-read only when a
+ * file was added, removed or changed (checked at most once a second, about 20-40 ms for the whole folder).
+ * Reading and parsing everything takes over a second, so it is no longer done on every page load.
+ */
+async function devCorpus(): Promise<HelpCorpus> {
+  const now = Date.now();
+  if (!corpusCache.check || now - corpusCache.checkedAt > DEV_CHECK_MS) {
+    corpusCache.checkedAt = now;
+    corpusCache.check = contentSignature(contentRootAbsolute(getHelpArticlesConfig().contentRoot)).catch(() => null);
+  }
+  const signature = await corpusCache.check;
+  if (corpusCache.promise && signature !== null && signature === corpusCache.signature) return corpusCache.promise;
+  return loadCorpus(signature);
+}
+
+/** Cached corpus. In development it is re-read when the content folder changes, so edits show up. */
+export function getHelpCorpus(): Promise<HelpCorpus> {
+  if (process.env.NODE_ENV === 'development') return devCorpus();
+  return corpusCache.promise ?? loadCorpus(null);
+}
+
+/** Drop the cached corpus so the next request re-reads the content folder (after a Freshdesk sync or an upload). */
 export function invalidateHelpCorpus(): void {
-  corpusPromise = null;
+  corpusCache.promise = null;
+  corpusCache.signature = null;
+  corpusCache.check = null;
 }
 
 const outlineCache = new Map<string, HelpArticle>();

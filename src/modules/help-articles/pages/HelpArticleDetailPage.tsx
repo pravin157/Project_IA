@@ -4,8 +4,10 @@ import { ArrowLeft, ArrowRight, ExternalLink, PencilLine } from 'lucide-react';
 import { getHelpArticleActor } from '@/backend/help-articles/authorization';
 import { getAdjacentArticles, getArticle, getHelpCorpus } from '@/backend/help-articles/content-repository';
 import { HELP_ARTICLES_BASE_PATH, articleHref, editArticleHref } from '@/shared/help-articles/links';
+import { UPLOADED_ARTICLE_ID_RE } from '@/shared/help-articles/upload';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CopyLinkButton } from '../components/CopyLinkButton';
+import { DeleteArticleButton } from '../components/DeleteArticleButton';
 import { MarkdownArticle } from '../components/MarkdownArticle';
 import { TableOfContents } from '../components/TableOfContents';
 import { buttonSmall, cardClass, containerClass, pageClass } from '../components/ui';
@@ -72,6 +74,7 @@ export default async function HelpArticleDetailPage({ params }: { params: Params
                     Edit article
                   </Link>
                 )}
+                {actor.canEdit && UPLOADED_ARTICLE_ID_RE.test(article.id) && <DeleteArticleButton articleId={article.id} title={article.title} />}
               </div>
             </header>
 

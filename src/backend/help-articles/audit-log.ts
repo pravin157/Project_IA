@@ -19,6 +19,7 @@ const ALLOWED_KEYS = new Set([
   'actualBlobSha',
   'reason',
   'resumed',
+  'uploadId',
 ]);
 
 export type AuditSink = (line: string) => void;

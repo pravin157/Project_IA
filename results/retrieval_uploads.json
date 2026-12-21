@@ -1,0 +1,261 @@
+{
+ "created_at": "2026-12-21T03:43:34+00:00",
+ "chunking": "hc-v1-t192-o32",
+ "model": "minilm",
+ "articles_searched": 390,
+ "formats": [
+  {
+   "document": "crane-inspection",
+   "format": "pdf",
+   "summary": {
+    "n": 8,
+    "ndcg@10": 1.0,
+    "recall@5": 1.0,
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "mrr@10": 1.0,
+    "evidence_hit@1": 0.875,
+    "evidence_hit@5": 1.0,
+    "ndcg@10_ci95": [
+     1.0,
+     1.0
+    ],
+    "evidence_hit@5_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "warnings": [],
+   "answers_extracted": 8,
+   "answers": 8
+  },
+  {
+   "document": "crane-inspection",
+   "format": "scan",
+   "summary": {
+    "n": 8,
+    "ndcg@10": 1.0,
+    "recall@5": 1.0,
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "mrr@10": 1.0,
+    "evidence_hit@1": 0.875,
+    "evidence_hit@5": 1.0,
+    "ndcg@10_ci95": [
+     1.0,
+     1.0
+    ],
+    "evidence_hit@5_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "warnings": [
+    "The text of page 1 was read from a scan (OCR). Check names, numbers and tables in the preview before publishing."
+   ],
+   "answers_extracted": 8,
+   "answers": 8,
+   "word_accuracy": 1.0
+  },
+  {
+   "document": "crane-inspection",
+   "format": "scan-poor",
+   "summary": {
+    "n": 8,
+    "ndcg@10": 1.0,
+    "recall@5": 1.0,
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "mrr@10": 1.0,
+    "evidence_hit@1": 0.875,
+    "evidence_hit@5": 1.0,
+    "ndcg@10_ci95": [
+     1.0,
+     1.0
+    ],
+    "evidence_hit@5_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "warnings": [
+    "The text of page 1 was read from a scan (OCR). Check names, numbers and tables in the preview before publishing."
+   ],
+   "answers_extracted": 8,
+   "answers": 8,
+   "word_accuracy": 0.9962121212121212
+  },
+  {
+   "document": "winter-concreting",
+   "format": "docx",
+   "summary": {
+    "n": 7,
+    "ndcg@10": 0.804418536224494,
+    "recall@5": 0.8571428571428571,
+    "hit@1": 0.7142857142857143,
+    "hit@5": 0.8571428571428571,
+    "mrr@10": 0.7857142857142857,
+    "evidence_hit@1": 0.42857142857142855,
+    "evidence_hit@5": 0.8571428571428571,
+    "ndcg@10_ci95": [
+     0.5187042505102082,
+     1.0
+    ],
+    "evidence_hit@5_ci95": [
+     0.5714285714285714,
+     1.0
+    ]
+   },
+   "warnings": [],
+   "answers_extracted": 7,
+   "answers": 7
+  },
+  {
+   "document": "noise-notice",
+   "format": "scan",
+   "summary": {
+    "n": 6,
+    "ndcg@10": 1.0,
+    "recall@5": 1.0,
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "mrr@10": 1.0,
+    "evidence_hit@1": 0.8333333333333334,
+    "evidence_hit@5": 1.0,
+    "ndcg@10_ci95": [
+     1.0,
+     1.0
+    ],
+    "evidence_hit@5_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "warnings": [
+    "The text of page 1 was read from a scan (OCR). Check names, numbers and tables in the preview before publishing."
+   ],
+   "answers_extracted": 6,
+   "answers": 6,
+   "word_accuracy": 1.0
+  },
+  {
+   "document": "equipment-register",
+   "format": "csv",
+   "summary": {
+    "n": 8,
+    "ndcg@10": 0.6397583367813672,
+    "recall@5": 0.75,
+    "hit@1": 0.375,
+    "hit@5": 0.75,
+    "mrr@10": 0.5625,
+    "evidence_hit@1": 0.125,
+    "evidence_hit@5": 0.125,
+    "ndcg@10_ci95": [
+     0.3897583367813671,
+     0.8570258983885027
+    ],
+    "evidence_hit@5_ci95": [
+     0.0,
+     0.375
+    ]
+   },
+   "warnings": [],
+   "answers_extracted": 8,
+   "answers": 8
+  },
+  {
+   "document": "equipment-register",
+   "format": "csv, without column headings",
+   "summary": {
+    "n": 8,
+    "ndcg@10": 0.6628252271831511,
+    "recall@5": 0.625,
+    "hit@1": 0.5,
+    "hit@5": 0.625,
+    "mrr@10": 0.5989583333333334,
+    "evidence_hit@1": 0.25,
+    "evidence_hit@5": 0.25,
+    "ndcg@10_ci95": [
+     0.4077324383928643,
+     0.9144331095982161
+    ],
+    "evidence_hit@5_ci95": [
+     0.0,
+     0.625
+    ]
+   },
+   "warnings": [],
+   "answers_extracted": 8,
+   "answers": 8
+  },
+  {
+   "document": "rate-card",
+   "format": "xlsx",
+   "summary": {
+    "n": 8,
+    "ndcg@10": 1.0,
+    "recall@5": 1.0,
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "mrr@10": 1.0,
+    "evidence_hit@1": 0.75,
+    "evidence_hit@5": 1.0,
+    "ndcg@10_ci95": [
+     1.0,
+     1.0
+    ],
+    "evidence_hit@5_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "warnings": [],
+   "answers_extracted": 8,
+   "answers": 8
+  },
+  {
+   "document": "rate-card",
+   "format": "xlsx, without column headings",
+   "summary": {
+    "n": 8,
+    "ndcg@10": 0.9538662191964322,
+    "recall@5": 1.0,
+    "hit@1": 0.875,
+    "hit@5": 1.0,
+    "mrr@10": 0.9375,
+    "evidence_hit@1": 0.75,
+    "evidence_hit@5": 0.875,
+    "ndcg@10_ci95": [
+     0.8615986575892965,
+     1.0
+    ],
+    "evidence_hit@5_ci95": [
+     0.625,
+     1.0
+    ]
+   },
+   "warnings": [],
+   "answers_extracted": 8,
+   "answers": 8
+  }
+ ],
+ "all": {
+  "n": 53,
+  "ndcg@10": 0.9197923858079696,
+  "recall@5": 0.9433962264150944,
+  "hit@1": 0.8679245283018868,
+  "hit@5": 0.9433962264150944,
+  "mrr@10": 0.9056603773584906,
+  "evidence_hit@1": 0.6792452830188679,
+  "evidence_hit@5": 0.8490566037735849,
+  "ndcg@10_ci95": [
+   0.8562250226678085,
+   0.9716981132075472
+  ],
+  "evidence_hit@5_ci95": [
+   0.7358490566037735,
+   0.9433962264150944
+  ]
+ },
+ "note": "Questions and relevance labels are synthetic (written by an LLM) and not human-reviewed."
+}
